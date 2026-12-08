@@ -82,11 +82,11 @@ async function ask(question) {
   b.scrollIntoView({ behavior: 'smooth', block: 'end' });
   $('#sendBtn').disabled = true;
 
-  let sources = [], model = '';
+  let sources = [], model = '', forceHandoff = false;
   const paint = (final) => {
-    const handoff = /\[\[HANDOFF\]\]/.test(turn.text);
+    const handoff = forceHandoff || /\[\[HANDOFF\]\]/.test(turn.text);
     const [body, fu = ''] = turn.text.split(/<<FOLLOWUPS>>|<<FOLLOW/);
-    const clean = body.replace(/\[\[HANDOFF\]?\]?/g, '').replace(/<+$/, '').trim();
+    const clean = body.replace(/【(\d+)】/g, '[$1]').replace(/\[\[HANDOFF\]?\]?/g, '').replace(/<+$/, '').trim();
     const followups = fu.replace(/UPS>>/, '').split('\n').map((x) => x.replace(/^[-*•\d.)\s]+/, '').trim()).filter(Boolean).slice(0, 3);
     let html = clean ? md(clean, sources) : `<span class="typing">${t('thinking')}</span>`;
     if (final && sources.length) {
@@ -117,7 +117,7 @@ async function ask(question) {
       while ((i = buf.indexOf('\n\n')) >= 0) {
         const block = buf.slice(0, i); buf = buf.slice(i + 2);
         const ev = block.match(/^event: (.+)$/m)?.[1]; const data = JSON.parse(block.match(/^data: (.+)$/m)?.[1] || '{}');
-        if (ev === 'sources') sources = data.sources;
+        if (ev === 'sources') { sources = data.sources; forceHandoff = !!data.personal; }
         else if (ev === 'delta') { turn.text += data.text; paint(false); }
         else if (ev === 'model') model = data.model;
         else if (ev === 'error') throw new Error(data.message);
@@ -363,4 +363,5 @@ fetch('/api/rules').then((r) => r.json()).then((rules) => {
   show(['chat', 'check', 'register', 'more'].includes(view) ? view : 'chat');
   if (qs.get('sample') && view === 'check') showResult();
   if (qs.get('report') && view === 'check') openReport();
+  if (qs.get('q')) ask(qs.get('q'));
 });

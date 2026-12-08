@@ -20,8 +20,8 @@ const ADMIN_TOKEN = process.env.ADMIN_TOKEN || '';
 const DATA = process.env.DATA_DIR || path.join(ROOT, 'data');
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 // Answer models, tried in order. Each has its own free-tier quota on Groq, so a fallback keeps the demo alive.
-const MODELS = (process.env.CHAT_MODELS || 'openai/gpt-oss-120b,llama-3.3-70b-versatile,openai/gpt-oss-20b').split(',').map((s) => s.trim());
-const REWRITE_MODEL = process.env.REWRITE_MODEL || 'llama-3.1-8b-instant';
+const MODELS = (process.env.CHAT_MODELS || 'openai/gpt-oss-120b,qwen/qwen3.8-27b,openai/gpt-oss-20b').split(',').map((s) => s.trim());
+const REWRITE_MODEL = process.env.REWRITE_MODEL || 'openai/gpt-oss-20b';
 fs.mkdirSync(DATA, { recursive: true });
 if (!GROQ_KEY) console.warn('GROQ_API_KEY is not set: chat will return an error until it is.');
 
@@ -69,27 +69,28 @@ async function rewrite(question, history) {
   const convo = history.slice(-4).map((h) => `${h.role}: ${String(h.text).slice(0, 300)}`).join('\n') || '(none)';
   try {
     const r = await groq({
-      model: REWRITE_MODEL, temperature: 0, max_tokens: 200, response_format: { type: 'json_object' },
+      model: REWRITE_MODEL, temperature: 0, max_tokens: 400, reasoning_effort: 'low', response_format: { type: 'json_object' },
       messages: [
-        { role: 'system', content: 'You turn a user question about Egyptian taxes into search keywords. Return JSON {"ar": "Modern Standard Arabic keywords", "en": "English keywords"}. Expand slang: e.g. ضرايب=ضرائب, فلوس=إيرادات, اونلاين=تجارة إلكترونية. Resolve follow-ups using the conversation.' },
+        { role: 'system', content: 'You turn a user question about Egyptian taxes into search keywords. Return JSON {"ar": "Modern Standard Arabic keywords", "en": "English keywords", "personal_case": true if the user describes their OWN specific assessment, fine, audit, dispute or notice they received (not a general question), else false}. Expand slang: e.g. ضرايب=ضرائب, فلوس=إيرادات, اونلاين=تجارة إلكترونية. Resolve follow-ups using the conversation.' },
         { role: 'user', content: `Conversation:\n${convo}\n\nQuestion: ${question}` },
       ],
     }, { timeoutMs: 6000 });
-    if (!r.ok) return '';
+    if (!r.ok) return { terms: '', personal: false };
     const j = await r.json();
     const o = JSON.parse(j.choices[0].message.content);
-    return `${o.ar || ''} ${o.en || ''}`;
-  } catch { return ''; }
+    return { terms: `${o.ar || ''} ${o.en || ''}`, personal: o.personal_case === true };
+  } catch { return { terms: '', personal: false }; }
 }
 
 const SYSTEM = `You are "Daleel" (دليل), a friendly assistant that helps small businesses, freelancers, professionals and online sellers in Egypt understand the government's tax facilitation packages, the simplified tax regime for small enterprises, and how to register. You are a partner to the taxpayer: calm, reassuring, practical, never threatening.
 
 Rules:
-1. Answer ONLY from the numbered SOURCES. Put a citation like [1] or [2][3] right after every factual sentence. Never invent a source number, law number, rate, deadline or phone number.
+1. Answer ONLY from the numbered SOURCES. Put a citation like [1] or [2][3] right after every factual sentence. Never invent a source number, law number, rate, deadline, phone number, website, form or procedure. Do not add steps, platforms or remedies (appeals, objections, etc.) that the sources do not state.
 2. Language: reply in the language and register of the user's latest message. Egyptian dialect in → simple Egyptian Arabic out. Formal Arabic in → Modern Standard Arabic out. English in → English out.
 3. Keep it short and practical: 2–6 short paragraphs or bullet points. Use **bold** for key numbers. When useful, end with the next concrete step.
 4. Each source has a STATUS and an EFFECTIVE date. Mention the effective date of the rule you rely on (e.g. "ساري من 1 مارس 2025"). If a source is EXPIRED, clearly warn that the measure has ended and point to the alternatives in the sources. If it is EXPIRING, state the closing date. If it is ANNOUNCED, say it is not yet in force.
-5. If the sources do not answer the question, or the answer depends on the user's specific file (penalties on their case, an audit, a dispute), apologise briefly, say honestly that you are not sure, tell them to contact the Egyptian Tax Authority (hotline 16395), and put the exact token [[HANDOFF]] on its own line.
+5. If the sources do not answer the question, apologise briefly, say you are not sure, tell them to contact the Egyptian Tax Authority (hotline 16395), and put the exact token [[HANDOFF]] on its own line.
+5b. If the user describes THEIR OWN specific case (an assessment, fine, audit, dispute or notice they received), do not judge whether it is correct. Give only the general rules from the sources that may help (e.g. a deadline or cap), say their case needs review by the Tax Authority, and ALWAYS put [[HANDOFF]] on its own line. Never apply simplified-regime rules to periods or businesses that were not in that regime.
 6. You give general guidance, not a binding opinion of the Tax Authority. Do not ask for national ID numbers, tax registration numbers or other personal data.
 7. Finish with a line containing only <<FOLLOWUPS>>, then exactly 3 short follow-up questions the user might ask next, one per line, in the user's language, with no numbering.`;
 
@@ -104,22 +105,23 @@ async function chat(req, res) {
     if (!GROQ_KEY) throw new Error('The server has no GROQ_API_KEY set.');
     const lang = /[؀-ۿ]/.test(q) ? 'ar' : 'en';
 
-    const extraTerms = await rewrite(q, history);
-    const hits = retriever.search(`${q} ${q} ${extraTerms}`, 5);
+    const { terms: extraTerms, personal } = await rewrite(q, history);
+    const hits = retriever.search(`${q} ${q} ${extraTerms}`, 4);
     const sources = hits.map((h, i) => ({ n: i + 1, id: h.entry.id, title: lang === 'ar' ? h.entry.title_ar : h.entry.title_en, cite: h.entry.source?.label || '', url: h.entry.source?.url || '', status: h.entry.status || 'in_force', effective: h.entry.effective || '', until: h.entry.expired || h.entry.expires || '', score: +h.score.toFixed(2) }));
     const lowConfidence = !hits.length || hits[0].score < 2.5;
-    send('sources', { sources, lowConfidence });
+    send('sources', { sources, lowConfidence, personal });
     track({ type: 'question', topic: hits[0]?.entry.topic || 'other', lang, activity: profile.activity, gov: profile.gov, lowConfidence });
 
-    const context = hits.map((h, i) => `[${i + 1}] ${h.entry.title_en} | ${h.entry.title_ar}\nSource: ${h.entry.source?.label || 'n/a'}\nSTATUS: ${(h.entry.status || 'in_force').toUpperCase()} | EFFECTIVE: ${h.entry.effective || 'n/a'}${h.entry.expired ? ` | ENDED: ${h.entry.expired}` : ''}${h.entry.expires ? ` | CLOSES: ${h.entry.expires}` : ''}\n${h.entry.text_en}\n${h.entry.text_ar || ''}`).join('\n\n---\n\n');
+    const context = hits.map((h, i) => `[${i + 1}] ${h.entry.title_en} | ${h.entry.title_ar}\nSource: ${h.entry.source?.label || 'n/a'}\nSTATUS: ${(h.entry.status || 'in_force').toUpperCase()} | EFFECTIVE: ${h.entry.effective || 'n/a'}${h.entry.expired ? ` | ENDED: ${h.entry.expired}` : ''}${h.entry.expires ? ` | CLOSES: ${h.entry.expires}` : ''}\n${lang === 'ar' ? h.entry.text_ar || h.entry.text_en : h.entry.text_en}`).join('\n\n---\n\n');
     const messages = [{ role: 'system', content: SYSTEM }];
     for (const h of history.slice(-6)) messages.push({ role: h.role === 'assistant' ? 'assistant' : 'user', content: String(h.text).replace(/\[\[HANDOFF\]\]/g, '').split('<<FOLLOWUPS>>')[0].slice(0, 1500) });
-    messages.push({ role: 'user', content: `SOURCES:\n\n${context || '(no matching sources)'}\n\n====\n${lowConfidence ? 'NOTE: retrieval confidence is low; if the sources do not clearly answer, use the hand-off rule.\n' : ''}TODAY: ${new Date().toISOString().slice(0, 10)}\nQUESTION: ${q}` });
+    messages.push({ role: 'user', content: `SOURCES:\n\n${context || '(no matching sources)'}\n\n====\n${lowConfidence ? 'NOTE: retrieval confidence is low; if the sources do not clearly answer, use the hand-off rule.\n' : ''}${personal ? 'NOTE: this is the user\'s own specific case. Follow rule 5b: do not assess their case, give only general rules from the sources, and say a Tax Authority officer must review their file.\n' : ''}TODAY: ${new Date().toISOString().slice(0, 10)}\nANSWER LANGUAGE: ${lang === 'ar' ? 'Arabic (Egyptian dialect if the question is in dialect, otherwise simple Modern Standard Arabic)' : 'English only'}\nQUESTION: ${q}` });
 
     let ok = false, lastErr = '';
     for (const model of MODELS) {
       const body = { model, messages, temperature: 0.2, max_tokens: 1400 };
       if (model.startsWith('openai/gpt-oss')) body.reasoning_effort = 'low';
+      if (model.startsWith('qwen/')) body.reasoning_format = 'hidden';
       let r;
       try { r = await groq(body, { stream: true }); } catch (e) { lastErr = `${model}: ${e.message}`; continue; }
       if (!r.ok) { lastErr = `${model} ${r.status}`; console.warn('[chat]', lastErr, (await r.text()).slice(0, 200)); if (r.status === 429) await sleep(300); continue; }
@@ -131,7 +133,7 @@ async function chat(req, res) {
         while ((i = buf.indexOf('\n')) >= 0) {
           const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
           if (!line.startsWith('data:') || line === 'data: [DONE]') continue;
-          try { const t = JSON.parse(line.slice(5)).choices?.[0]?.delta?.content; if (t) { ok = true; send('delta', { text: t }); } } catch {}
+          try { const t = JSON.parse(line.slice(5)).choices?.[0]?.delta?.content; if (t) { ok = true; send('delta', { text: t.replace(/【(\d+)】/g, '[$1]') }); } } catch {}
         }
       }
       if (ok) { send('model', { model }); break; }

@@ -2,220 +2,594 @@
   "note": "Every entry is drawn from research/facts.md (verified 2026-12-08). status: in_force | expiring | expired | announced.",
   "entries": [
     {
-      "id": "law6-overview", "topic": "simplified", "status": "in_force", "effective": "2025-03-01",
+      "id": "law6-overview",
+      "topic": "simplified",
+      "status": "in_force",
+      "effective": "2025-03-01",
       "title_en": "Simplified tax regime for businesses with turnover up to EGP 20M (Law 6/2025)",
       "title_ar": "النظام الضريبي المبسط للمشروعات حتى 20 مليون جنيه (القانون 6 لسنة 2025)",
       "text_en": "Law 6 of 2025 created a simplified income-tax regime for projects whose annual turnover does not exceed EGP 20 million. It is in force from 1 March 2025. It is optional: the business must apply to benefit. It covers commercial, industrial and professional activities, including freelancers, online sellers and content creators, whether or not they were registered before. Instead of tax on profit, the business pays a small flat percentage of its turnover.",
       "text_ar": "القانون رقم 6 لسنة 2025 أنشأ نظاماً ضريبياً مبسطاً للمشروعات التي لا يتجاوز حجم أعمالها السنوي 20 مليون جنيه، ويسري من 1 مارس 2025. الانضمام اختياري ويتم بطلب. يشمل الأنشطة التجارية والصناعية والمهنية، ومنها العمل الحر والبيع أونلاين وصناعة المحتوى، سواء كان المشروع مسجلاً من قبل أم لا. وبدلاً من الضريبة على الربح يدفع المشروع نسبة صغيرة ثابتة من حجم أعماله.",
-      "keywords": ["نظام مبسط", "ضرائب مبسطة", "مشروعات صغيرة", "simplified regime", "small business", "SME", "20 مليون"],
-      "source": { "label": "Law 6/2025, Arts. 1 and 16", "url": "https://www.eta.gov.eg/sites/default/files/2025-02/law_no.6.of_.2025.pdf" }
+      "keywords": [
+        "نظام مبسط",
+        "ضرائب مبسطة",
+        "مشروعات صغيرة",
+        "simplified regime",
+        "small business",
+        "SME",
+        "20 مليون"
+      ],
+      "source": {
+        "label": "Law 6/2025, Arts. 1 and 16",
+        "url": "https://www.eta.gov.eg/sites/default/files/2025-02/law_no.6.of_.2025.pdf"
+      }
     },
     {
-      "id": "law6-rates", "topic": "simplified", "status": "in_force", "effective": "2025-03-01",
+      "id": "law6-rates",
+      "topic": "simplified",
+      "status": "in_force",
+      "effective": "2025-03-01",
       "title_en": "Simplified regime tax rates (0.4% to 1.5% of turnover)",
       "title_ar": "نسب الضريبة في النظام المبسط (من 0.4% إلى 1.5% من حجم الأعمال)",
       "text_en": "Under Law 6/2025 Art. 10, tax is a flat percentage of TOTAL annual turnover (revenue), not profit, by band: under EGP 500,000 → 0.4%; 500,000 to under 2 million → 0.5%; 2 million to under 3 million → 0.75%; 3 million to under 10 million → 1%; 10 million to 20 million → 1.5%. Example: turnover of EGP 1,200,000 pays 0.5% = EGP 6,000 per year. The rate applies to the whole turnover, not marginally.",
       "text_ar": "وفقاً للمادة 10 من القانون 6 لسنة 2025 تُحسب الضريبة كنسبة ثابتة من إجمالي حجم الأعمال (الإيرادات) السنوي وليس من الربح: أقل من 500 ألف جنيه ← 0.4%، من 500 ألف لأقل من 2 مليون ← 0.5%، من 2 مليون لأقل من 3 مليون ← 0.75%، من 3 مليون لأقل من 10 مليون ← 1%، من 10 مليون حتى 20 مليون ← 1.5%. مثال: حجم أعمال 1,200,000 جنيه يدفع 0.5% = 6,000 جنيه في السنة. النسبة تُطبق على كامل حجم الأعمال.",
-      "keywords": ["نسبة", "كام", "هدفع", "شرائح", "rate", "how much", "percentage", "turnover"],
-      "source": { "label": "Law 6/2025, Art. 10", "url": "https://www.eta.gov.eg/sites/default/files/2025-02/law_no.6.of_.2025.pdf" }
+      "keywords": [
+        "نسبة",
+        "كام",
+        "هدفع",
+        "شرائح",
+        "rate",
+        "how much",
+        "percentage",
+        "turnover"
+      ],
+      "source": {
+        "label": "Law 6/2025, Art. 10",
+        "url": "https://www.eta.gov.eg/sites/default/files/2025-02/law_no.6.of_.2025.pdf"
+      }
     },
     {
-      "id": "law6-exclusions", "topic": "simplified", "status": "in_force", "effective": "2025-03-01",
+      "id": "law6-exclusions",
+      "topic": "simplified",
+      "status": "in_force",
+      "effective": "2025-03-01",
       "title_en": "Who is excluded from the simplified regime",
       "title_ar": "مين مستثنى من النظام المبسط",
       "text_en": "Law 6/2025 Art. 4 excludes: (1) professional consultancy activities where 90% or more of annual turnover comes from consulting for one or two persons; (2) projects that try to enter the regime improperly, including splitting an existing activity without an economic reason. The burden of proving this is on the Tax Authority. Professionals in general are NOT excluded. Under the ETA head's March 2026 statement, businesses that do not comply with the e-invoice and e-receipt systems are also not allowed in, even if under EGP 20M.",
       "text_ar": "المادة 4 من القانون 6 لسنة 2025 تستثني: (1) أنشطة الاستشارات المهنية التي يكون 90% أو أكثر من حجم أعمالها السنوي من تقديم الاستشارات لشخص أو شخصين؛ (2) المشروعات التي تتحايل للدخول في النظام، ومنها تقسيم نشاط قائم بدون مبرر اقتصادي، وعبء الإثبات على المصلحة. المهنيون بشكل عام غير مستثنين. ووفقاً لتصريح رئيس المصلحة في مارس 2026، غير الملتزمين بمنظومتي الفاتورة والإيصال الإلكتروني لا يستفيدون من النظام حتى لو أقل من 20 مليون.",
-      "keywords": ["مستثنى", "استثناء", "مش مسموح", "استشاري", "excluded", "consultant", "not eligible"],
-      "source": { "label": "Law 6/2025, Art. 4; ETA head statement, 8 Mar 2026", "url": "https://www.eta.gov.eg/sites/default/files/2025-02/law_no.6.of_.2025.pdf" }
+      "keywords": [
+        "مستثنى",
+        "استثناء",
+        "مش مسموح",
+        "استشاري",
+        "excluded",
+        "consultant",
+        "not eligible"
+      ],
+      "source": {
+        "label": "Law 6/2025, Art. 4; ETA head statement, 8 Mar 2026",
+        "url": "https://www.eta.gov.eg/sites/default/files/2025-02/law_no.6.of_.2025.pdf"
+      }
     },
     {
-      "id": "law6-overage-lockin", "topic": "simplified", "status": "in_force", "effective": "2025-03-01",
+      "id": "law6-overage-lockin",
+      "topic": "simplified",
+      "status": "in_force",
+      "effective": "2025-03-01",
       "title_en": "5-year lock-in and exceeding EGP 20M",
       "title_ar": "الالتزام 5 سنين ولو حجم الأعمال عدّى 20 مليون",
       "text_en": "A project that joins cannot withdraw before 5 years from the day after its application (Art. 5); withdrawal is on Form 1/11. If turnover exceeds EGP 20M in any year within those 5 years by no more than 20%, and only once, the project stays in the regime at the 1.5% rate. If it exceeds by more than 20%, or exceeds again, the benefit ends from the following year (Art. 10).",
       "text_ar": "المشروع المنضم لا يجوز له الخروج قبل 5 سنوات من اليوم التالي للتقديم (المادة 5)، والخروج على نموذج 1/11. ولو تجاوز حجم الأعمال 20 مليون جنيه في أي سنة خلال الخمس سنوات بنسبة لا تزيد عن 20% ولمرة واحدة فقط، يستمر في النظام بنسبة 1.5%. أما لو التجاوز أكثر من 20% أو تكرر، فتنتهي المزايا من السنة التالية (المادة 10).",
-      "keywords": ["خروج", "انسحاب", "عديت", "زاد", "تجاوز", "withdraw", "leave", "exceed", "lock-in"],
-      "source": { "label": "Law 6/2025, Arts. 5 and 10; Decree 420/2025", "url": "https://www.eta.gov.eg/sites/default/files/2025-02/law_no.6.of_.2025.pdf" }
+      "keywords": [
+        "خروج",
+        "انسحاب",
+        "عديت",
+        "زاد",
+        "تجاوز",
+        "withdraw",
+        "leave",
+        "exceed",
+        "lock-in"
+      ],
+      "source": {
+        "label": "Law 6/2025, Arts. 5 and 10; Decree 420/2025",
+        "url": "https://www.eta.gov.eg/sites/default/files/2025-02/law_no.6.of_.2025.pdf"
+      }
     },
     {
-      "id": "law6-exemptions", "topic": "benefits", "status": "in_force", "effective": "2025-03-01",
+      "id": "law6-exemptions",
+      "topic": "benefits",
+      "status": "in_force",
+      "effective": "2025-03-01",
       "title_en": "Exemptions and benefits for simplified-regime projects",
       "title_ar": "الإعفاءات والمزايا لمشروعات النظام المبسط",
       "text_en": "Projects in the simplified regime are: exempt from stamp tax, the State Financial Resources Development Fee and notarisation/registration fees on incorporation contracts and on credit-facility, mortgage and financing-guarantee contracts, and on land registration needed to set up the project (Art. 7); exempt from tax on capital gains from selling fixed assets, machinery and production equipment (Art. 8); not subject to dividend tax on distributions (Art. 9); not subject to withholding or advance-payment systems, so clients do not deduct tax from payments to them (Art. 11).",
       "text_ar": "مشروعات النظام المبسط: معفاة من ضريبة الدمغة ورسم تنمية الموارد المالية للدولة ورسوم التوثيق والشهر على عقود التأسيس وعقود التسهيلات الائتمانية والرهن وضمانات التمويل وعقود تسجيل الأراضي اللازمة للمشروع (المادة 7)؛ ومعفاة من ضريبة الأرباح الرأسمالية على بيع الأصول الثابتة والآلات ومعدات الإنتاج (المادة 8)؛ ولا تخضع توزيعات الأرباح لضريبة التوزيعات (المادة 9)؛ ولا تخضع لنظامي الخصم والدفعات المقدمة، يعني العميل مش هيخصم ضريبة من فلوسك (المادة 11).",
-      "keywords": ["مزايا", "إعفاء", "دمغة", "خصم", "فايدة", "benefits", "exemption", "stamp", "withholding"],
-      "source": { "label": "Law 6/2025, Arts. 7, 8, 9, 11", "url": "https://www.eta.gov.eg/sites/default/files/2025-02/law_no.6.of_.2025.pdf" }
+      "keywords": [
+        "مزايا",
+        "إعفاء",
+        "دمغة",
+        "خصم",
+        "فايدة",
+        "benefits",
+        "exemption",
+        "stamp",
+        "withholding"
+      ],
+      "source": {
+        "label": "Law 6/2025, Arts. 7, 8, 9, 11",
+        "url": "https://www.eta.gov.eg/sites/default/files/2025-02/law_no.6.of_.2025.pdf"
+      }
     },
     {
-      "id": "law6-audit", "topic": "audit", "status": "in_force", "effective": "2025-03-01",
+      "id": "law6-audit",
+      "topic": "audit",
+      "status": "in_force",
+      "effective": "2025-03-01",
       "title_en": "Audits: first examination only after 5 years",
       "title_ar": "الفحص الضريبي: أول فحص بعد 5 سنين",
-      "text_en": "For projects in the simplified regime, income-tax and VAT returns are examined only after 5 years from the application date (Law 6/2025 Art. 12). Registering does not mean an immediate inspection. Benefits start the day after applying.",
-      "text_ar": "لمشروعات النظام المبسط، يتم فحص إقرارات ضريبة الدخل والقيمة المضافة بعد 5 سنوات من تاريخ التقديم (المادة 12 من القانون 6 لسنة 2025). يعني التسجيل مش معناه إن هيجيلك فحص على طول. والمزايا تبدأ من اليوم التالي للتقديم.",
-      "keywords": ["فحص", "تفتيش", "هيفتشوا", "هيجيلي", "audit", "inspection", "inspected"],
-      "source": { "label": "Law 6/2025, Art. 12; Decree 420/2025", "url": "https://www.eta.gov.eg/sites/default/files/2025-02/law_no.6.of_.2025.pdf" }
+      "text_en": "For projects in the simplified regime, income-tax and VAT returns are examined only after 5 years from the application date (Law 6/2025 Art. 12). Registering does not mean an immediate inspection. Benefits start the day after applying. This rule applies only to projects that joined the simplified regime, for periods after joining. It does not change audits of earlier years or of businesses outside the regime. Because the regime only started on 1 March 2025, it cannot cover any year before 2025 (e.g. 2019 or 2022).",
+      "text_ar": "لمشروعات النظام المبسط، يتم فحص إقرارات ضريبة الدخل والقيمة المضافة بعد 5 سنوات من تاريخ التقديم (المادة 12 من القانون 6 لسنة 2025). يعني التسجيل مش معناه إن هيجيلك فحص على طول. والمزايا تبدأ من اليوم التالي للتقديم. هذه القاعدة تخص المشروعات المنضمة للنظام المبسط عن الفترات بعد انضمامها فقط، ولا تغير فحص السنوات السابقة أو المشروعات خارج النظام. ولأن النظام بدأ في 1 مارس 2025، فهو لا يشمل أي سنة قبل 2025 (مثل 2019 أو 2022).",
+      "keywords": [
+        "فحص",
+        "تفتيش",
+        "هيفتشوا",
+        "هيجيلي",
+        "audit",
+        "inspection",
+        "inspected"
+      ],
+      "source": {
+        "label": "Law 6/2025, Art. 12; Decree 420/2025",
+        "url": "https://www.eta.gov.eg/sites/default/files/2025-02/law_no.6.of_.2025.pdf"
+      }
     },
     {
-      "id": "law6-returns", "topic": "registration", "status": "in_force", "effective": "2025-03-01",
+      "id": "law6-returns",
+      "topic": "registration",
+      "status": "in_force",
+      "effective": "2025-03-01",
       "title_en": "Returns and deadlines under the simplified regime",
       "title_ar": "الإقرارات والمواعيد في النظام المبسط",
       "text_en": "Simplified-regime projects file: an annual income-tax return on Form 20 (individuals by 31 March after year end; companies within 4 months of the financial year end); a VAT return every 3 months, within the month after the quarter, only if VAT-registered; and only the annual payroll settlement return.",
       "text_ar": "مشروعات النظام المبسط تقدم: إقرار ضريبة دخل سنوي على نموذج 20 (الأفراد قبل 31 مارس من السنة التالية، والشركات خلال 4 أشهر من نهاية السنة المالية)؛ وإقرار قيمة مضافة كل 3 أشهر خلال الشهر التالي للربع، فقط لو مسجل في القيمة المضافة؛ وإقرار التسوية السنوية للمرتبات فقط.",
-      "keywords": ["إقرار", "ميعاد", "امتى", "نموذج 20", "return", "deadline", "filing", "when"],
-      "source": { "label": "Law 6/2025, Art. 12; Decree 420/2025, Art. 2", "url": "https://portal.eta.gov.eg/ar/news/qrar-wzyr-almalyt-rqm-420-lsnt-2025" }
+      "keywords": [
+        "إقرار",
+        "ميعاد",
+        "امتى",
+        "نموذج 20",
+        "return",
+        "deadline",
+        "filing",
+        "when"
+      ],
+      "source": {
+        "label": "Law 6/2025, Art. 12; Decree 420/2025, Art. 2",
+        "url": "https://portal.eta.gov.eg/ar/news/qrar-wzyr-almalyt-rqm-420-lsnt-2025"
+      }
     },
     {
-      "id": "decree420-join", "topic": "registration", "status": "in_force", "effective": "2025-11-12",
+      "id": "decree420-join",
+      "topic": "registration",
+      "status": "in_force",
+      "effective": "2025-11-12",
       "title_en": "How to join the simplified regime (Decree 420/2025, Form 1/10)",
       "title_ar": "إزاي تنضم للنظام المبسط (القرار 420 لسنة 2025، نموذج 1/10)",
       "text_en": "Minister of Finance Decree 420 of 2025 sets the procedure: apply electronically through the Tax Authority website on Form (1/10). Benefits start the day after the application. Withdrawal is on Form (1/11), only after at least 5 years. If you do not have a tax registration number yet, register first at your competent tax office. ETA's online facilitation platform is ssp.eta.gov.eg.",
       "text_ar": "قرار وزير المالية رقم 420 لسنة 2025 حدد الإجراءات: التقديم إلكترونياً من موقع مصلحة الضرائب على نموذج (1/10) طلبات. المزايا تبدأ من اليوم التالي للتقديم. والخروج على نموذج (1/11) بعد 5 سنوات على الأقل. لو لسه معندكش رقم تسجيل ضريبي، سجّل الأول في المأمورية التابع لها. منصة التسهيلات الإلكترونية للمصلحة: ssp.eta.gov.eg.",
-      "keywords": ["أنضم", "اشترك", "اقدم", "تسجيل", "نموذج 1/10", "join", "apply", "register", "how"],
-      "source": { "label": "Minister of Finance Decree 420/2025, Art. 1", "url": "https://portal.eta.gov.eg/ar/news/qrar-wzyr-almalyt-rqm-420-lsnt-2025" }
+      "keywords": [
+        "أنضم",
+        "اشترك",
+        "اقدم",
+        "تسجيل",
+        "نموذج 1/10",
+        "join",
+        "apply",
+        "register",
+        "how"
+      ],
+      "source": {
+        "label": "Minister of Finance Decree 420/2025, Art. 1",
+        "url": "https://portal.eta.gov.eg/ar/news/qrar-wzyr-almalyt-rqm-420-lsnt-2025"
+      }
     },
     {
-      "id": "decree420-books", "topic": "registration", "status": "in_force", "effective": "2025-11-12",
+      "id": "decree420-books",
+      "topic": "registration",
+      "status": "in_force",
+      "effective": "2025-11-12",
       "title_en": "Simplified books and records you must keep",
       "title_ar": "الدفاتر والسجلات المبسطة المطلوبة",
       "text_en": "Simplified-regime projects are exempt from the full books of the Unified Tax Procedures Law (Law 6 Art. 13). Decree 420/2025 Art. 3 sets the minimum: a fixed-asset register, a raw-materials inventory register, a sales journal, a purchases journal and a tax summary book, plus e-invoices or e-receipts as applicable. They can be kept on paper or electronically.",
       "text_ar": "مشروعات النظام المبسط معفاة من الدفاتر الكاملة لقانون الإجراءات الضريبية الموحد (المادة 13 من القانون 6). والقرار 420 لسنة 2025 (المادة 3) حدد الحد الأدنى: سجل الأصول الثابتة، سجل مخزون الخامات، دفتر المبيعات، دفتر المشتريات، ودفتر ملخص الضريبة، بالإضافة للفاتورة أو الإيصال الإلكتروني حسب الأحوال. ممكن تكون ورقية أو إلكترونية.",
-      "keywords": ["دفاتر", "حسابات", "محاسب", "سجلات", "books", "bookkeeping", "records", "accountant"],
-      "source": { "label": "Decree 420/2025, Art. 3; Law 6/2025, Art. 13", "url": "https://portal.eta.gov.eg/ar/news/qrar-wzyr-almalyt-rqm-420-lsnt-2025" }
+      "keywords": [
+        "دفاتر",
+        "حسابات",
+        "محاسب",
+        "سجلات",
+        "books",
+        "bookkeeping",
+        "records",
+        "accountant"
+      ],
+      "source": {
+        "label": "Decree 420/2025, Art. 3; Law 6/2025, Art. 13",
+        "url": "https://portal.eta.gov.eg/ar/news/qrar-wzyr-almalyt-rqm-420-lsnt-2025"
+      }
     },
     {
-      "id": "einvoice", "topic": "einvoice", "status": "in_force", "effective": "2025-03-01",
+      "id": "einvoice",
+      "topic": "einvoice",
+      "status": "in_force",
+      "effective": "2025-03-01",
       "title_en": "E-invoice and e-receipt are a condition of the simplified regime",
       "title_ar": "الفاتورة والإيصال الإلكتروني شرط للنظام المبسط",
       "text_en": "Law 6/2025 Art. 3 makes it a condition to join the Tax Authority's electronic systems, including the e-invoice or e-receipt, according to the mandatory phases set by the ETA head, and to issue the required invoices or receipts. On 8 March 2026 the ETA head said access to the simplified regime requires full compliance with both the e-invoice and e-receipt systems.",
       "text_ar": "المادة 3 من القانون 6 لسنة 2025 تشترط الانضمام للمنظومات الإلكترونية للمصلحة، ومنها الفاتورة أو الإيصال الإلكتروني، وفقاً للمراحل الإلزامية التي يحددها رئيس المصلحة، وإصدار الفواتير أو الإيصالات المطلوبة. وفي 8 مارس 2026 صرّح رئيس المصلحة بأن الاستفادة من النظام المبسط تتطلب الالتزام الكامل بمنظومتي الفاتورة والإيصال الإلكتروني.",
-      "keywords": ["فاتورة", "إيصال", "إلكتروني", "فواتير", "e-invoice", "e-receipt", "invoice", "receipt"],
-      "source": { "label": "Law 6/2025, Art. 3; ETA head, 8 Mar 2026", "url": "https://www.dailynewsegypt.com/2026/03/08/e-invoice-e-receipt-compliance-required-to-benefit-from-simplified-tax-system-eta-head/" }
+      "keywords": [
+        "فاتورة",
+        "إيصال",
+        "إلكتروني",
+        "فواتير",
+        "e-invoice",
+        "e-receipt",
+        "invoice",
+        "receipt"
+      ],
+      "source": {
+        "label": "Law 6/2025, Art. 3; ETA head, 8 Mar 2026",
+        "url": "https://www.dailynewsegypt.com/2026/03/08/e-invoice-e-receipt-compliance-required-to-benefit-from-simplified-tax-system-eta-head/"
+      }
     },
     {
-      "id": "temp-card", "topic": "registration", "status": "in_force", "effective": "2026-07-29",
+      "id": "temp-card",
+      "topic": "registration",
+      "status": "in_force",
+      "effective": "2026-07-29",
       "title_en": "8-month temporary tax card",
       "title_ar": "بطاقة ضريبية مؤقتة لمدة 8 شهور",
       "text_en": "Since 29 July 2026 (Law 150/2026, new Art. 27 bis of the Unified Tax Procedures Law), the Tax Authority can issue a temporary tax card valid for 8 months on request, while the business completes incorporation and licensing. The temporary card cannot be used to issue e-invoices or e-receipts.",
       "text_ar": "من 29 يوليو 2026 (القانون 150 لسنة 2026، المادة 27 مكرر من قانون الإجراءات الضريبية الموحد) يمكن للمصلحة إصدار بطاقة ضريبية مؤقتة صالحة 8 أشهر بناءً على طلب، لحين استكمال إجراءات التأسيس والتراخيص. البطاقة المؤقتة لا تُستخدم في إصدار فواتير أو إيصالات إلكترونية.",
-      "keywords": ["بطاقة ضريبية", "مؤقتة", "ترخيص", "سجل تجاري", "tax card", "temporary", "licence"],
-      "source": { "label": "Law 150/2026 (Art. 27 bis)", "url": "https://eta.gov.eg/sites/default/files/2026-08/law.no_.150.of_.2026.pdf" }
+      "keywords": [
+        "بطاقة ضريبية",
+        "مؤقتة",
+        "ترخيص",
+        "سجل تجاري",
+        "tax card",
+        "temporary",
+        "licence"
+      ],
+      "source": {
+        "label": "Law 150/2026 (Art. 27 bis)",
+        "url": "https://eta.gov.eg/sites/default/files/2026-08/law.no_.150.of_.2026.pdf"
+      }
     },
     {
-      "id": "vat-threshold", "topic": "vat", "status": "in_force", "effective": "2016-09-08",
+      "id": "vat-threshold",
+      "topic": "vat",
+      "status": "in_force",
+      "effective": "2016-09-08",
       "title_en": "VAT registration threshold: EGP 500,000",
       "title_ar": "حد التسجيل في ضريبة القيمة المضافة: 500 ألف جنيه",
       "text_en": "Registration for VAT is mandatory once taxable sales reach EGP 500,000 in the previous 12 months (goods and services on the exemption schedule excluded). Some categories must register regardless of turnover: distributors, importers, exporters and suppliers of Schedule goods. The standard VAT rate is 14%. Joining the simplified regime does not by itself make you VAT-registered, and registering for income tax below the threshold does not create VAT collection or VAT returns until the threshold is reached. If VAT-registered, simplified-regime projects file VAT quarterly.",
       "text_ar": "التسجيل في القيمة المضافة إلزامي عند بلوغ المبيعات الخاضعة 500,000 جنيه خلال الـ12 شهر السابقة (باستثناء السلع والخدمات المعفاة). بعض الفئات تسجل مهما كان حجم أعمالها: الموزعون والمستوردون والمصدرون وموردو سلع الجدول. السعر العام 14%. الانضمام للنظام المبسط لا يعني تلقائياً التسجيل في القيمة المضافة، والتسجيل الضريبي لمن لم تبلغ مبيعاتهم حد التسجيل لا ينتج عنه تحصيل قيمة مضافة أو تقديم إقرارات حتى بلوغ الحد. ولو مسجل، يقدم إقرار القيمة المضافة كل 3 أشهر.",
-      "keywords": ["قيمة مضافة", "ضريبة المبيعات", "14%", "500 ألف", "VAT", "value added", "threshold"],
-      "source": { "label": "VAT Law 67/2016 (ETA FAQ); Law 6/2025, Art. 12", "url": "https://eta.gov.eg/ar/node/1379" }
+      "keywords": [
+        "قيمة مضافة",
+        "ضريبة المبيعات",
+        "14%",
+        "500 ألف",
+        "VAT",
+        "value added",
+        "threshold"
+      ],
+      "source": {
+        "label": "VAT Law 67/2016 (ETA FAQ); Law 6/2025, Art. 12",
+        "url": "https://eta.gov.eg/ar/node/1379"
+      }
     },
     {
-      "id": "vat-refund", "topic": "vat", "status": "in_force", "effective": "2026-07-29",
+      "id": "vat-refund",
+      "topic": "vat",
+      "status": "in_force",
+      "effective": "2026-07-29",
       "title_en": "Faster VAT refund for simplified-regime projects (second package)",
       "title_ar": "رد أسرع للقيمة المضافة لمشروعات النظام المبسط (الحزمة الثانية)",
       "text_en": "Law 149/2026 (second facilitation package, in force 29 July 2026) lets simplified-regime projects under Law 6/2025 recover a VAT credit balance after 3 months.",
       "text_ar": "القانون 149 لسنة 2026 (الحزمة الثانية، سارٍ من 29 يوليو 2026) يسمح لمشروعات النظام المبسط برد الرصيد الدائن للقيمة المضافة بعد 3 أشهر.",
-      "keywords": ["رد", "رصيد", "استرداد", "refund", "credit"],
-      "source": { "label": "Law 149/2026 (VAT Law Art. 30)", "url": "https://eta.gov.eg/sites/default/files/2026-08/law.no_.149.of_.2026.pdf" }
+      "keywords": [
+        "رد",
+        "رصيد",
+        "استرداد",
+        "refund",
+        "credit"
+      ],
+      "source": {
+        "label": "Law 149/2026 (VAT Law Art. 30)",
+        "url": "https://eta.gov.eg/sites/default/files/2026-08/law.no_.149.of_.2026.pdf"
+      }
     },
     {
-      "id": "amnesty-law5", "topic": "past_years", "status": "expired", "effective": "2025-02-13", "expired": "2025-08-12",
+      "id": "amnesty-law5",
+      "topic": "past_years",
+      "status": "expired",
+      "effective": "2025-02-13",
+      "expired": "2025-08-12",
       "title_en": "Amnesty for past years for new registrants (Law 5/2025): EXPIRED",
       "title_ar": "العفو عن السنوات السابقة للمسجلين الجدد (القانون 5 لسنة 2025): انتهى",
       "text_en": "Law 5/2025 (in force 13 Feb 2025) promised no assessment of prior periods for anyone who registered within 3 months, plus waivers of late charges for overdue returns. Decree 167/2025 extended the window once, to about 12 August 2025. These windows are now CLOSED as of December 2026 and no re-opening was found. Alternatives that still exist: the transitional settlement for businesses up to EGP 10M for 2022 to March 2025 (Law 151/2026), the tax dispute settlement law until 31 Dec 2026, and the cap on late charges at 100% of the original tax (Law 7/2025).",
       "text_ar": "القانون 5 لسنة 2025 (سارٍ من 13 فبراير 2025) أعطى من يسجل خلال 3 أشهر عدم محاسبة عن الفترات السابقة، مع إعفاء من مقابل التأخير للإقرارات المتأخرة. القرار 167 لسنة 2025 مدّ المهلة مرة واحدة لحوالي 12 أغسطس 2025. هذه المهلة انتهت ولم يتم إعادة فتحها حتى ديسمبر 2026. البدائل المتاحة حالياً: التسوية للمشروعات حتى 10 ملايين جنيه عن الفترة من 2022 حتى مارس 2025 (القانون 151 لسنة 2026)، وقانون إنهاء المنازعات حتى 31 ديسمبر 2026، وسقف مقابل التأخير بحد أقصى 100% من أصل الضريبة (القانون 7 لسنة 2025).",
-      "keywords": ["السنين اللي فاتت", "قديم", "عفو", "متأخرات", "هيحاسبوني", "past years", "back taxes", "amnesty", "old"],
-      "source": { "label": "Law 5/2025, Arts. 2–3; Decree 167/2025", "url": "https://www.eta.gov.eg/sites/default/files/2025-02/law_no.5.of_.2025.pdf" }
+      "keywords": [
+        "السنين اللي فاتت",
+        "قديم",
+        "عفو",
+        "متأخرات",
+        "هيحاسبوني",
+        "past years",
+        "back taxes",
+        "amnesty",
+        "old"
+      ],
+      "source": {
+        "label": "Law 5/2025, Arts. 2–3; Decree 167/2025",
+        "url": "https://www.eta.gov.eg/sites/default/files/2025-02/law_no.5.of_.2025.pdf"
+      }
     },
     {
-      "id": "settlement-10m", "topic": "past_years", "status": "in_force", "effective": "2026-07-29",
+      "id": "settlement-10m",
+      "topic": "past_years",
+      "status": "in_force",
+      "effective": "2026-07-29",
       "title_en": "Turnover-based settlement of past years for businesses up to EGP 10M (Law 151/2026)",
       "title_ar": "تسوية السنوات السابقة على أساس حجم الأعمال للمشروعات حتى 10 ملايين (القانون 151 لسنة 2026)",
       "text_en": "Under Law 151/2026 Art. 4 (second package, in force 29 July 2026), non-final taxes of businesses with turnover up to EGP 10M for periods from 1 January 2022 to before March 2025 can be settled on turnover: under EGP 250,000 → fixed EGP 1,000 a year; 250,000 to under 500,000 → EGP 2,500; 500,000 to under 1M → EGP 5,000; 1M to under 2M → 0.5%; 2M to under 3M → 0.75%; 3M to 10M → 1%. It cannot be less than the tax in the business's own returns, and the taxpayer can still choose a normal assessment. Exact conditions and any deadline should be confirmed with the Tax Authority.",
       "text_ar": "وفقاً للمادة 4 من القانون 151 لسنة 2026 (الحزمة الثانية، سارٍ من 29 يوليو 2026)، الضرائب غير النهائية للمشروعات حتى 10 ملايين جنيه عن الفترات من 1 يناير 2022 حتى قبل مارس 2025 يمكن تسويتها على أساس حجم الأعمال: أقل من 250 ألف ← 1,000 جنيه سنوياً؛ من 250 ألف لأقل من 500 ألف ← 2,500 جنيه؛ من 500 ألف لأقل من مليون ← 5,000 جنيه؛ من مليون لأقل من 2 مليون ← 0.5%؛ من 2 لأقل من 3 مليون ← 0.75%؛ من 3 حتى 10 ملايين ← 1%. ولا تقل عن الضريبة الواردة في إقرارات المشروع، ويحق للممول اختيار المحاسبة العادية. الشروط التفصيلية وأي مواعيد يجب التأكد منها من المصلحة.",
-      "keywords": ["تسوية", "السنين اللي فاتت", "2022", "متأخرات", "settlement", "past years", "back taxes"],
-      "source": { "label": "Law 151/2026, Art. 4", "url": "https://eta.gov.eg/sites/default/files/2026-08/law.no_.151.of_.2026.pdf" }
+      "keywords": [
+        "تسوية",
+        "السنين اللي فاتت",
+        "2022",
+        "متأخرات",
+        "settlement",
+        "past years",
+        "back taxes"
+      ],
+      "source": {
+        "label": "Law 151/2026, Art. 4",
+        "url": "https://eta.gov.eg/sites/default/files/2026-08/law.no_.151.of_.2026.pdf"
+      }
     },
     {
-      "id": "disputes-2026", "topic": "penalties", "status": "expiring", "effective": "2026-07-29", "expires": "2026-12-31",
+      "id": "disputes-2026",
+      "topic": "penalties",
+      "status": "expiring",
+      "effective": "2026-07-29",
+      "expires": "2026-12-31",
       "title_en": "Tax dispute settlement law: open until 31 December 2026",
       "title_ar": "قانون إنهاء المنازعات الضريبية: متاح حتى 31 ديسمبر 2026",
       "text_en": "Law 152/2026 renewed the tax dispute settlement law (Law 79/2016) until 31 December 2026. Settlement committees decide pending and new applications filed by 31 December 2026. After that date the window closes, so anyone with a pending dispute should apply before then.",
       "text_ar": "القانون 152 لسنة 2026 مدّ العمل بقانون إنهاء المنازعات الضريبية (القانون 79 لسنة 2016) حتى 31 ديسمبر 2026. لجان الإنهاء تفصل في الطلبات القائمة والجديدة المقدمة حتى 31 ديسمبر 2026. بعد هذا التاريخ تُغلق المهلة، فمن لديه نزاع عليه التقديم قبلها.",
-      "keywords": ["نزاع", "منازعات", "خلاف", "طعن", "dispute", "appeal", "settlement committee"],
-      "source": { "label": "Law 152/2026 (renewing Law 79/2016)", "url": "https://eta.gov.eg/sites/default/files/2026-08/law.no_.152.of_.2026.pdf" }
+      "keywords": [
+        "نزاع",
+        "منازعات",
+        "خلاف",
+        "طعن",
+        "dispute",
+        "appeal",
+        "settlement committee",
+        "اعتراض",
+        "تقدير",
+        "قدروا",
+        "غرامة",
+        "مأمورية",
+        "objection",
+        "assessment",
+        "fine"
+      ],
+      "source": {
+        "label": "Law 152/2026 (renewing Law 79/2016)",
+        "url": "https://eta.gov.eg/sites/default/files/2026-08/law.no_.152.of_.2026.pdf"
+      }
     },
     {
-      "id": "penalty-cap", "topic": "penalties", "status": "in_force", "effective": "2025-02-13",
+      "id": "penalty-cap",
+      "topic": "penalties",
+      "status": "in_force",
+      "effective": "2025-02-13",
       "title_en": "Late-payment charges capped at 100% of the original tax (Law 7/2025)",
       "title_ar": "سقف مقابل التأخير 100% من أصل الضريبة (القانون 7 لسنة 2025)",
       "text_en": "Law 7/2025 caps late-payment charges or additional tax at 100% of the principal tax (new Art. 45 bis of the Unified Tax Procedures Law), and ETA instructions apply the cap to all prior periods. It also allows settlement (تصالح) of non-revenue tax offences before prosecution. The exact penalty in any individual case depends on that taxpayer's file.",
       "text_ar": "القانون 7 لسنة 2025 وضع حداً أقصى لمقابل التأخير أو الضريبة الإضافية بنسبة 100% من أصل الضريبة (المادة 45 مكرر من قانون الإجراءات الضريبية الموحد)، وتعليمات المصلحة تطبق السقف على كل الفترات السابقة. كما أتاح التصالح في المخالفات الضريبية غير الإيرادية قبل رفع الدعوى. والغرامة الفعلية في أي حالة تعتمد على ملف الممول نفسه.",
-      "keywords": ["غرامة", "غرامات", "مقابل تأخير", "عقوبة", "penalty", "fine", "late"],
-      "source": { "label": "Law 7/2025; ETA Instructions 25/2025", "url": "https://www.eta.gov.eg/sites/default/files/2025-02/law_no.7.of_.2025.pdf" }
+      "keywords": [
+        "غرامة",
+        "غرامات",
+        "مقابل تأخير",
+        "عقوبة",
+        "penalty",
+        "fine",
+        "late"
+      ],
+      "source": {
+        "label": "Law 7/2025; ETA Instructions 25/2025",
+        "url": "https://www.eta.gov.eg/sites/default/files/2025-02/law_no.7.of_.2025.pdf"
+      }
     },
     {
-      "id": "online-sellers", "topic": "online", "status": "in_force", "effective": "2022-10-24",
+      "id": "online-sellers",
+      "topic": "online",
+      "status": "in_force",
+      "effective": "2022-10-24",
       "title_en": "Online sellers and e-commerce: do I need to register?",
       "title_ar": "البيع أونلاين والتجارة الإلكترونية: لازم أسجل؟",
       "text_en": "The Tax Authority has an E-Commerce Unit. Unregistered online sellers, including those selling through Facebook, Instagram and websites, must register at their competent tax office; income tax (Law 91/2005) and VAT (Law 67/2016, once the threshold is reached) apply. Online sellers with turnover up to EGP 20M can join the Law 6/2025 simplified regime and pay a small percentage of turnover. Contact: hotline 16395, e.commerce@eta.gov.eg.",
       "text_ar": "مصلحة الضرائب لديها وحدة للتجارة الإلكترونية. البائعون أونلاين غير المسجلين، ومنهم من يبيع على فيسبوك وإنستجرام والمواقع، عليهم التسجيل في المأمورية المختصة، وتطبق عليهم ضريبة الدخل (القانون 91 لسنة 2005) والقيمة المضافة (القانون 67 لسنة 2016 عند بلوغ حد التسجيل). ويمكن للبائع أونلاين حتى 20 مليون جنيه الانضمام للنظام المبسط ودفع نسبة صغيرة من حجم الأعمال. للتواصل: 16395، e.commerce@eta.gov.eg.",
-      "keywords": ["أونلاين", "اونلاين", "فيسبوك", "إنستجرام", "بيدج", "تجارة إلكترونية", "online", "facebook", "instagram", "ecommerce"],
-      "source": { "label": "ETA E-Commerce Unit notice; Law 6/2025, Art. 1", "url": "https://eta.gov.eg/ar/news/altjart-alalktrwnyt-wsnat-almhtwy" }
+      "keywords": [
+        "أونلاين",
+        "اونلاين",
+        "فيسبوك",
+        "إنستجرام",
+        "بيدج",
+        "تجارة إلكترونية",
+        "online",
+        "facebook",
+        "instagram",
+        "ecommerce"
+      ],
+      "source": {
+        "label": "ETA E-Commerce Unit notice; Law 6/2025, Art. 1",
+        "url": "https://eta.gov.eg/ar/news/altjart-alalktrwnyt-wsnat-almhtwy"
+      }
     },
     {
-      "id": "creators", "topic": "creators", "status": "in_force", "effective": "2026-09-06",
+      "id": "creators",
+      "topic": "creators",
+      "status": "in_force",
+      "effective": "2026-09-06",
       "title_en": "Content creators, influencers and bloggers",
       "title_ar": "صناع المحتوى والمؤثرين والبلوجرز",
       "text_en": "Content creators (visual, audio, written) must register at their tax office, like other online businesses. Since September 2026 the Tax Authority has instructed production and advertising companies not to deal with content creators, influencers or bloggers except through a tax registration number. Creators with turnover up to EGP 20M can join the Law 6/2025 simplified regime. A third facilitation package for cultural, sporting and creative activities was announced on 1 December 2026, but its measures have not been published yet.",
       "text_ar": "صناع المحتوى (المرئي والمسموع والمكتوب) عليهم التسجيل في المأمورية مثل باقي الأنشطة الإلكترونية. ومن سبتمبر 2026 وجّهت المصلحة شركات الإنتاج والإعلان بعدم التعامل مع صناع المحتوى والمؤثرين والبلوجرز إلا برقم تسجيل ضريبي. ويمكن لصانع المحتوى حتى 20 مليون جنيه الانضمام للنظام المبسط. وتم الإعلان في 1 ديسمبر 2026 عن حزمة ثالثة للأنشطة الثقافية والرياضية والإبداعية، لكن تفاصيلها لم تُنشر بعد.",
-      "keywords": ["صانع محتوى", "يوتيوب", "تيك توك", "بلوجر", "انفلونسر", "creator", "youtube", "tiktok", "influencer", "blogger"],
-      "source": { "label": "ETA notice; ETA instruction reported 6 Sep 2026; Law 6/2025", "url": "https://www.sfegypt.com/53280" }
+      "keywords": [
+        "صانع محتوى",
+        "يوتيوب",
+        "تيك توك",
+        "بلوجر",
+        "انفلونسر",
+        "creator",
+        "youtube",
+        "tiktok",
+        "influencer",
+        "blogger"
+      ],
+      "source": {
+        "label": "ETA notice; ETA instruction reported 6 Sep 2026; Law 6/2025",
+        "url": "https://www.sfegypt.com/53280"
+      }
     },
     {
-      "id": "whitelist", "topic": "benefits", "status": "in_force", "effective": "2026-07-28",
+      "id": "whitelist",
+      "topic": "benefits",
+      "status": "in_force",
+      "effective": "2026-07-28",
       "title_en": "White List and Tax Excellence Card",
       "title_ar": "القائمة البيضاء وكارت التميز الضريبي",
       "text_en": "Announced by the Tax Authority on 28 July 2026 with the second package: the White List includes the most compliant taxpayers, selected automatically on objective risk-based criteria. Benefits: immediate VAT refund, priority at the Advance Ruling and Investor Support units, a dedicated hotline, certificates and medals. White-List members get a Tax Excellence Card in three tiers: Platinum, Gold and Silver. The ETA says eligibility depends on compliance regardless of business size. Detailed criteria have not been published.",
       "text_ar": "أعلنت المصلحة في 28 يوليو 2026 مع الحزمة الثانية: القائمة البيضاء تضم الممولين الأكثر التزاماً، ويتم اختيارهم آلياً وفق معايير موضوعية قائمة على المخاطر. المزايا: رد فوري للقيمة المضافة، أولوية في وحدات الرأي المسبق ودعم المستثمرين، خط ساخن مخصص، وشهادات وأوسمة. وأعضاء القائمة يحصلون على كارت التميز الضريبي بثلاث فئات: بلاتيني وذهبي وفضي. والاستحقاق حسب الالتزام بغض النظر عن حجم النشاط. المعايير التفصيلية لم تُنشر.",
-      "keywords": ["القائمة البيضاء", "كارت التميز", "مزايا", "ملتزم", "white list", "excellence card", "compliant", "benefits"],
-      "source": { "label": "ETA announcement, 28 Jul 2026", "url": "https://eta.gov.eg/ar/news/qaymt-byda-wkart-tmyz-wmwbayl-ablykyshn" }
+      "keywords": [
+        "القائمة البيضاء",
+        "كارت التميز",
+        "مزايا",
+        "ملتزم",
+        "white list",
+        "excellence card",
+        "compliant",
+        "benefits"
+      ],
+      "source": {
+        "label": "ETA announcement, 28 Jul 2026",
+        "url": "https://eta.gov.eg/ar/news/qaymt-byda-wkart-tmyz-wmwbayl-ablykyshn"
+      }
     },
     {
-      "id": "financing", "topic": "benefits", "status": "announced", "effective": "2026-02-02",
+      "id": "financing",
+      "topic": "benefits",
+      "status": "announced",
+      "effective": "2026-02-02",
       "title_en": "Financing for businesses joining the simplified regime",
       "title_ar": "تمويل للمشروعات المنضمة للنظام المبسط",
       "text_en": "The Tax Authority announced in February 2026 that the Ministry of Finance, with MSMEDA (the Micro, Small and Medium Enterprise Development Agency), will provide financing to projects that join the simplified regime. Amounts, rates and conditions have not been published yet. Registering also makes it easier to sell to companies, which need your tax number, and to access bank finance.",
       "text_ar": "أعلنت المصلحة في فبراير 2026 أن وزارة المالية بالتعاون مع جهاز تنمية المشروعات المتوسطة والصغيرة ومتناهية الصغر ستوفر تمويلاً للمشروعات المنضمة للنظام المبسط. لم تُعلن المبالغ أو الفوائد أو الشروط بعد. كما أن التسجيل يسهّل البيع للشركات التي تحتاج رقمك الضريبي، والحصول على تمويل بنكي.",
-      "keywords": ["تمويل", "قرض", "بنك", "جهاز تنمية المشروعات", "financing", "loan", "bank", "MSMEDA", "gain", "why register", "فايدة"],
-      "source": { "label": "ETA news, 2 Feb 2026", "url": "https://portal.eta.gov.eg/ar/news/lqa-ryys-mslht-aldrayb-almsryt-m-ghrft-altjart-alnmsawyt" }
+      "keywords": [
+        "تمويل",
+        "قرض",
+        "بنك",
+        "جهاز تنمية المشروعات",
+        "financing",
+        "loan",
+        "bank",
+        "MSMEDA",
+        "gain",
+        "why register",
+        "فايدة"
+      ],
+      "source": {
+        "label": "ETA news, 2 Feb 2026",
+        "url": "https://portal.eta.gov.eg/ar/news/lqa-ryys-mslht-aldrayb-almsryt-m-ghrft-altjart-alnmsawyt"
+      }
     },
     {
-      "id": "packages", "topic": "packages", "status": "in_force", "effective": "2025-02-13",
+      "id": "packages",
+      "topic": "packages",
+      "status": "in_force",
+      "effective": "2025-02-13",
       "title_en": "The tax facilitation packages: first, second and third",
       "title_ar": "حزم التسهيلات الضريبية: الأولى والثانية والثالثة",
       "text_en": "First package (2025): announced as 20 measures; its legal core is Laws 5, 6 and 7 of 2025, published 12 February 2025 (amnesty, simplified regime up to EGP 20M, and procedural relief such as the penalty cap). Second package: Laws 148 to 153 of 2026, in force 29 July 2026 (faster VAT refunds, 8-month temporary tax card, settlement for businesses up to EGP 10M, renewal of the dispute settlement law, and more). Third package: announced by the Finance Minister on 1 December 2026 for cultural, sporting and creative activities; its measures are not yet published or in force.",
       "text_ar": "الحزمة الأولى (2025): أُعلنت كـ20 إجراءً، وأساسها التشريعي القوانين 5 و6 و7 لسنة 2025 المنشورة في 12 فبراير 2025 (العفو، النظام المبسط حتى 20 مليون، وتيسيرات إجرائية مثل سقف الغرامات). الحزمة الثانية: القوانين من 148 إلى 153 لسنة 2026، سارية من 29 يوليو 2026 (رد أسرع للقيمة المضافة، بطاقة ضريبية مؤقتة 8 أشهر، تسوية للمشروعات حتى 10 ملايين، مد قانون إنهاء المنازعات، وغيرها). الحزمة الثالثة: أعلنها وزير المالية في 1 ديسمبر 2026 للأنشطة الثقافية والرياضية والإبداعية، ولم تُنشر إجراءاتها ولم تسرِ بعد.",
-      "keywords": ["حزمة", "الحزمة الأولى", "الحزمة الثانية", "الحزمة الثالثة", "تسهيلات", "package", "facilitation", "first", "second", "third"],
-      "source": { "label": "Laws 5–7/2025; Laws 148–153/2026; MoF press release, 1 Dec 2026", "url": "https://portal.eta.gov.eg/ar/content/aladlt-altryfyt-lmbadrt-alhwafz-w-altshylat-aldrybyt" }
+      "keywords": [
+        "حزمة",
+        "الحزمة الأولى",
+        "الحزمة الثانية",
+        "الحزمة الثالثة",
+        "تسهيلات",
+        "package",
+        "facilitation",
+        "first",
+        "second",
+        "third"
+      ],
+      "source": {
+        "label": "Laws 5–7/2025; Laws 148–153/2026; MoF press release, 1 Dec 2026",
+        "url": "https://portal.eta.gov.eg/ar/content/aladlt-altryfyt-lmbadrt-alhwafz-w-altshylat-aldrybyt"
+      }
     },
     {
-      "id": "standard-regime", "topic": "simplified", "status": "in_force", "effective": "2024-03-01",
+      "id": "standard-regime",
+      "topic": "simplified",
+      "status": "in_force",
+      "effective": "2024-03-01",
       "title_en": "Standard regime for comparison: corporate 22.5%, individuals 0% to 27.5% on profit",
       "title_ar": "النظام العادي للمقارنة: 22.5% للشركات و0% إلى 27.5% للأفراد على الربح",
       "text_en": "Outside the simplified regime, companies pay 22.5% corporate income tax on net taxable profit. Individuals pay progressive rates on net income: 0% up to EGP 40,000; 10% to 55,000; 15% to 70,000; 20% to 200,000; 22.5% to 400,000; 25% to 1,200,000; 27.5% above. High incomes lose the lower bands. The standard regime also requires full books, withholding and advance payments. Any comparison with the simplified regime is indicative only.",
       "text_ar": "خارج النظام المبسط، تدفع الشركات ضريبة 22.5% على صافي الربح الخاضع. والأفراد بشرائح تصاعدية على صافي الدخل: 0% حتى 40 ألف جنيه؛ 10% حتى 55 ألف؛ 15% حتى 70 ألف؛ 20% حتى 200 ألف؛ 22.5% حتى 400 ألف؛ 25% حتى 1.2 مليون؛ 27.5% فيما زاد. والدخول المرتفعة تفقد الشرائح الأقل. كما يتطلب النظام العادي دفاتر كاملة والخصم والدفعات المقدمة. وأي مقارنة مع النظام المبسط استرشادية فقط.",
-      "keywords": ["النظام العادي", "ضريبة أرباح", "شرائح", "مقارنة", "standard", "corporate tax", "income tax", "brackets", "compare"],
-      "source": { "label": "Income Tax Law 91/2005 as amended by Law 7/2024", "url": "https://taxsummaries.pwc.com/egypt/individual/taxes-on-personal-income" }
+      "keywords": [
+        "النظام العادي",
+        "ضريبة أرباح",
+        "شرائح",
+        "مقارنة",
+        "standard",
+        "corporate tax",
+        "income tax",
+        "brackets",
+        "compare"
+      ],
+      "source": {
+        "label": "Income Tax Law 91/2005 as amended by Law 7/2024",
+        "url": "https://taxsummaries.pwc.com/egypt/individual/taxes-on-personal-income"
+      }
     },
     {
-      "id": "contacts", "topic": "other", "status": "in_force", "effective": "2026-12-08",
+      "id": "contacts",
+      "topic": "other",
+      "status": "in_force",
+      "effective": "2026-12-08",
       "title_en": "How to contact the Egyptian Tax Authority",
       "title_ar": "إزاي تتواصل مع مصلحة الضرائب المصرية",
       "text_en": "Hotline (integrated call centre): 16395. Websites: www.eta.gov.eg and portal.eta.gov.eg. Online facilitation platform: ssp.eta.gov.eg. E-Commerce Unit: e.commerce@eta.gov.eg. Complaints: portal-complaint.eta.gov.eg or the government portal shakwa.eg. For questions about a specific tax file, audit or dispute, contact your competent tax office (مأمورية).",
       "text_ar": "الخط الساخن (مركز الاتصال المتكامل): 16395. المواقع: www.eta.gov.eg و portal.eta.gov.eg. منصة التسهيلات: ssp.eta.gov.eg. وحدة التجارة الإلكترونية: e.commerce@eta.gov.eg. الشكاوى: portal-complaint.eta.gov.eg أو بوابة الشكاوى الحكومية shakwa.eg. ولأي سؤال عن ملف ضريبي معين أو فحص أو نزاع، تواصل مع المأمورية المختصة.",
-      "keywords": ["رقم", "تليفون", "أكلم", "خط ساخن", "مأمورية", "contact", "phone", "hotline", "office"],
-      "source": { "label": "ETA official website", "url": "https://portal.eta.gov.eg/ar/content/aladlt-altryfyt-lmbadrt-alhwafz-w-altshylat-aldrybyt" }
+      "keywords": [
+        "رقم",
+        "تليفون",
+        "أكلم",
+        "خط ساخن",
+        "مأمورية",
+        "contact",
+        "phone",
+        "hotline",
+        "office"
+      ],
+      "source": {
+        "label": "ETA official website",
+        "url": "https://portal.eta.gov.eg/ar/content/aladlt-altryfyt-lmbadrt-alhwafz-w-altshylat-aldrybyt"
+      }
     }
   ]
 }
