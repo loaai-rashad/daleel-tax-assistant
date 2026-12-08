@@ -1,13 +1,3 @@
----
-title: Daleel Tax Facilitation Assistant
-emoji: 🧾
-colorFrom: green
-colorTo: blue
-sdk: docker
-app_port: 7860
-pinned: false
----
-
 # Daleel (دليل): tax facilitation assistant, concept demo
 
 An assistant in Egyptian Arabic and English that helps small businesses, freelancers and online sellers understand Egypt's tax facilitation packages: which apply to them, what they would pay, and how to register. It also gives the Ministry of Finance and the Tax Authority a live view of where people get stuck.
@@ -32,13 +22,17 @@ Demo links: `/?sample=1#check` pre-fills an example online seller; add `&lang=en
 - **Grounding:** `kb/kb.json` holds bilingual entries. Each one has a source, an effective date and a status (in force, expiring, expired, announced). BM25 keyword search picks the top 5 entries for each question.
 - **Numbers never come from the model:** `kb/rules.json` holds the rates, thresholds and steps, each with its legal reference, and the browser computes the results.
 - **Privacy:** analytics store only the topic, language and any activity or governorate the user chose to share. No question text, no figures, no IDs.
-- **No dependencies:** a single Node 18+ server.
+- **No dependencies:** plain Node 18+. `lib/app.mjs` handles every request; `server.mjs` runs it locally and `api/index.mjs` runs it as a Vercel function.
+
+## Deploy (Vercel)
+
+`public/` is served as static files and `/api/*` goes to the function (see `vercel.json`). Set `GROQ_API_KEY` as a Vercel environment variable. On Vercel, dashboard counts live in `/tmp`, so they reset on cold starts; the sample data always shows.
 
 ## Run locally
 
 ```bash
 cp .env.example .env   # then put your Groq key in .env
-node server.mjs        # http://localhost:7860
+node server.mjs        # http://localhost:7860 (Docker also works: see Dockerfile)
 ```
 
 ## Sources
