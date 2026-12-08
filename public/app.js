@@ -1,57 +1,97 @@
 // Daleel front end. Every tax number shown comes from /api/rules (kb/rules.json), computed in the browser.
 let lang = localStorage.getItem('lang') || 'ar';
 let RULES = null;
+let current = 'chat';
 const history = [];
 const profile = JSON.parse(localStorage.getItem('profile') || '{}');
 let lastResult = null;
+let lastSources = [];
 const regDone = new Set(JSON.parse(localStorage.getItem('regDone') || '[]'));
+const VIEWS = ['chat', 'check', 'creators', 'register', 'more'];
 
 const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const t = (k) => (I18N[lang][k] ?? I18N.en[k] ?? k);
 const L = (o, base = '') => (o ? o[base + lang] ?? o[base + 'en'] ?? '' : '');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const fmt = (n) => Math.round(n).toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-US');
-const pct = (r) => (r * 100).toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-US', { maximumFractionDigits: 2 }) + '%';
+const loc = () => (lang === 'ar' ? 'ar-EG' : 'en-US');
+const fmt = (n) => Math.round(n).toLocaleString(loc());
+const pct = (r) => (r * 100).toLocaleString(loc(), { maximumFractionDigits: 2 }) + '%';
 const actName = () => RULES?.activities.find((a) => a.id === profile.activity)?.en;
 const event = (type, extra = {}) => fetch('/api/event', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type, activity: actName(), gov: profile.gov, ...extra }) }).catch(() => {});
 const saveProfile = () => localStorage.setItem('profile', JSON.stringify(profile));
+const fill = (s, o) => s.replace(/\{(\w)\}/g, (m, k) => o[k]);
 
 // ---------------- layout ----------------
 function applyLang() {
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  document.querySelectorAll('[data-t]').forEach((el) => (el.textContent = t(el.dataset.t)));
-  $('#langBtn').textContent = t('langBtn');
-  $('#q').placeholder = t('placeholder');
-  $('#sendBtn').textContent = t('send');
+  $$('[data-t]').forEach((el) => (el.textContent = t(el.dataset.t)));
+  $$('[data-html]').forEach((el) => (el.innerHTML = t(el.dataset.html)));
+  $$('[data-action=lang]').forEach((el) => (el.textContent = '🌐 ' + t('langBtn')));
   renderAll();
+  show(current, false);
 }
-function show(view) {
-  document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + view));
-  document.querySelectorAll('nav.tabs button').forEach((b) => b.classList.toggle('active', b.dataset.view === view));
-  $('#composer').style.display = view === 'chat' ? 'flex' : 'none';
+function show(view, scroll = true) {
+  current = view;
+  $$('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + view));
+  $$('nav.tabs button').forEach((b) => b.classList.toggle('active', b.dataset.view === view));
+  $('#pageTitle').textContent = t('title_' + view);
   if (view === 'register' && !regDone.size) event('registration_started');
-  window.scrollTo(0, 0);
+  if (location.hash.slice(1) !== view) window.history.replaceState(null, '', location.search + '#' + view);
+  if (scroll) window.scrollTo(0, 0);
 }
-function renderAll() { renderChat(); renderCheck(); renderRegister(); renderMore(); }
+function renderAll() { renderChat(); renderCheck(); renderCreators(); renderRegister(); renderMore(); }
 
 // ---------------- chat ----------------
+function starterButtons(list, label) {
+  return list.map((q) => `<button data-ask="${esc(q)}"><small>${esc(label)}</small>${esc(q)}</button>`).join('');
+}
 function renderChat() {
   const v = $('#view-chat');
   const msgs = history.map((h) => h.el?.outerHTML || '').join('');
+  const cq = RULES?.creators?.['questions_' + lang] || [];
   v.innerHTML = `
-    <div class="card">
-      <h2>${t('welcomeTitle')}</h2>
-      <div>${t('welcomeBody')}</div>
-      <div class="muted" style="margin-top:8px">${t('privacy')}</div>
-    </div>
-    <div class="card" id="starter" ${history.length ? 'hidden' : ''}>
-      <h3 style="margin-top:0">${t('suggested')}</h3>
-      <div class="chips">${t('q').map((q) => `<button data-ask="${esc(q)}">${esc(q)}</button>`).join('')}</div>
-      <h3>${t('myths')}</h3>
-      <div class="chips">${t('m').map((q) => `<button data-ask="${esc(q)}">${esc(q)}</button>`).join('')}</div>
-    </div>
-    <div class="chat-wrap" id="chat">${msgs}</div>`;
+    <div class="chat-layout">
+      <div class="chat-col">
+        <div id="starter" ${history.length ? 'hidden' : ''}>
+          <div class="hero">
+            <div class="eyebrow">${t('heroEyebrow')}</div>
+            <h1>${t('heroTitle')}<br><span class="grad-text">${t('heroTitle2')}</span></h1>
+            <p>${t('heroBody')}</p>
+            <div class="badges"><span class="badge">${t('b1')}</span><span class="badge">${t('b2')}</span><span class="badge">${t('b3')}</span><span class="badge">${t('b4')}</span></div>
+          </div>
+          <div class="starter-grid">
+            ${starterButtons(t('q').slice(0, 2), t('catTax'))}
+            ${starterButtons(t('m').slice(0, 2), t('catFear'))}
+            ${starterButtons(cq.slice(0, 2), t('catCreators'))}
+          </div>
+        </div>
+        <div class="chat-wrap" id="chat">${msgs}</div>
+        <div class="composer noprint">
+          <div class="box">
+            <button class="mic" id="micBtn" title="Voice" type="button">🎤</button>
+            <input id="q" autocomplete="off" placeholder="${esc(t('placeholder'))}">
+            <button class="btn" id="sendBtn" type="button">${t('send')} ➤</button>
+          </div>
+        </div>
+      </div>
+      <aside class="panel sticky">
+        <div class="card"><h4>${t('panelSources')}</h4><div id="srcPanel">${srcPanel()}</div></div>
+        <div class="card"><h4>${t('panelHow')}</h4>
+          <div class="feat"><div class="i">⚖️</div><div><b>${t('f1t')}</b>${t('f1')}</div></div>
+          <div class="feat"><div class="i">🧮</div><div><b>${t('f2t')}</b>${t('f2')}</div></div>
+          <div class="feat"><div class="i">☎️</div><div><b>${t('f3t')}</b>${t('f3')}</div></div>
+        </div>
+      </aside>
+    </div>`;
+  $('#q').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#sendBtn').click(); });
+}
+function srcPanel() {
+  if (!lastSources.length) return `<div class="muted">${t('panelEmpty')}</div>`;
+  return lastSources.map((s) => `<div class="src-card"><span class="n">${s.n}</span><span class="t">${esc(s.title)}</span>
+    <div class="meta">${statusTag(s)} ${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.cite)}</a>` : esc(s.cite)}</div>
+    <div class="meta">${t('effective')} ${esc(dateStr(s.effective))}</div></div>`).join('');
 }
 
 function md(text, sources) {
@@ -72,7 +112,7 @@ function md(text, sources) {
 async function ask(question) {
   question = question.trim();
   if (!question) return;
-  show('chat');
+  if (current !== 'chat') show('chat');
   $('#starter')?.setAttribute('hidden', '');
   const chat = $('#chat');
   const u = document.createElement('div'); u.className = 'msg user'; u.textContent = question; chat.appendChild(u);
@@ -93,16 +133,18 @@ async function ask(question) {
       const used = new Set([...clean.matchAll(/\[(\d{1,2})\]/g)].map((m) => +m[1]));
       const list = sources.filter((s) => used.has(s.n));
       if (list.length) html += `<div class="sources"><b>${t('sources')}</b>${list.map((s) => `<div data-src="${s.n}">[${s.n}] ${statusTag(s)} ${esc(s.title)}: ${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.cite)}</a>` : esc(s.cite)} <span class="ref">· ${t('effective')} ${esc(dateStr(s.effective))}</span></div>`).join('')}</div>`;
-      html += `<div class="ref" style="margin-top:6px">ℹ️ ${t('disclaimer')}</div>`;
+      html += `<div class="ref" style="margin-top:8px">ℹ️ ${t('disclaimer')}</div>`;
+      lastSources = list.length ? list : sources;
+      const panel = $('#srcPanel'); if (panel) panel.innerHTML = srcPanel();
     }
     if (final && handoff && RULES?.hotline) {
       const asked = history.filter((h) => h.role === 'user').map((h) => h.text);
       html += `<div class="handoff">☎️ ${t('handoff')}<br><b>${esc(L(RULES.hotline, 'label_'))}</b> · <a href="tel:${esc(RULES.hotline.phone)}">${esc(RULES.hotline.phone)}</a> · <a href="${esc(RULES.hotline.url)}" target="_blank" rel="noopener">${esc(RULES.hotline.url.replace(/^https?:\/\//, ''))}</a>
-        <details style="margin-top:6px"><summary>${t('handoffSummary')}</summary><div class="ref" style="margin-top:4px">${t('handoffNote')}</div><ul>${asked.map((q) => `<li>${esc(q)}</li>`).join('')}</ul>${profile.activity ? `<div class="ref">${t('activity')}: ${esc(profile.activity)}</div>` : ''}</details></div>`;
+        <details><summary>${t('handoffSummary')}</summary><div class="ref" style="margin-top:4px">${t('handoffNote')}</div><ul>${asked.map((q) => `<li>${esc(q)}</li>`).join('')}</ul>${actName() ? `<div class="ref">${t('activity')}: ${esc(actName())}</div>` : ''}</details></div>`;
       event('handoff_shown');
     }
-    if (final && followups.length) html += `<div class="chips" style="margin-top:8px">${followups.map((q) => `<button data-ask="${esc(q)}">↩︎ ${esc(q)}</button>`).join('')}</div>`;
-    if (final && model) html += `<div class="model-tag">${esc(model)}</div>`;
+    if (final && followups.length) html += `<div class="chips" style="margin-top:12px">${followups.map((q) => `<button data-ask="${esc(q)}">↩︎ ${esc(q)}</button>`).join('')}</div>`;
+    if (final && model) html += `<div class="model-tag">⚡ ${esc(model)}</div>`;
     b.innerHTML = html;
   };
 
@@ -134,9 +176,9 @@ async function ask(question) {
 
 function dateStr(d) { return d ? new Date(d).toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''; }
 function statusTag(s) {
-  if (s.status === 'expired') return `<span class="tag" style="background:#fdecea;color:var(--bad)">${t('stExpired')} ${esc(dateStr(s.until))}</span>`;
-  if (s.status === 'expiring') return `<span class="tag" style="background:var(--warn-bg);color:var(--warn)">${t('stExpiring')} ${esc(dateStr(s.until))}</span>`;
-  if (s.status === 'announced') return `<span class="tag soon">${t('stAnnounced')}</span>`;
+  if (s.status === 'expired') return `<span class="tag bad">${t('stExpired')} ${esc(dateStr(s.until))}</span>`;
+  if (s.status === 'expiring') return `<span class="tag warn">${t('stExpiring')} ${esc(dateStr(s.until))}</span>`;
+  if (s.status === 'announced') return `<span class="tag violet">${t('stAnnounced')}</span>`;
   return '';
 }
 
@@ -176,21 +218,24 @@ function seg(name, options, value) {
 function renderCheck() {
   if (!RULES) return;
   const p = Object.assign({ legal: 'individual', activity: RULES.activities[0].id, registered: 'no', margin: 20 }, profile);
-  $('#view-check').innerHTML = `
-    <div class="card">
-      <h2>${t('checkTitle')}</h2><div class="muted">${t('checkSub')}</div>
-      <label class="field">${t('legal')}${seg('legal', [['individual', t('individual')], ['company', t('company')]], p.legal)}</label>
-      <label class="field">${t('activity')}${seg('activity', RULES.activities.map((a) => [a.id, L(a)]), p.activity)}</label>
-      <label class="field">${t('registered')}${seg('registered', [['yes', t('yes')], ['no', t('no')]], p.registered)}</label>
-      <label class="field">${t('turnover')}<input id="turnover" type="number" inputmode="numeric" min="0" step="1000" value="${esc(p.turnover ?? '')}" placeholder="1,200,000"></label>
-      <button class="btn ghost small" id="estBtn" type="button">🛒 ${t('estimate')}</button>
-      <div id="estimator" hidden></div>
-      <label class="field">${t('margin')}: <span id="marginVal">${p.margin}%</span><input id="margin" type="range" min="5" max="60" step="5" value="${p.margin}"></label>
-      <label class="field">${t('gov')}<select id="gov"><option value="">${t('govNone')}</option>${RULES.governorates.map((g) => `<option value="${esc(g.en)}" ${p.gov === g.en ? 'selected' : ''}>${esc(L(g))}</option>`).join('')}</select></label>
-      <button class="btn" id="calcBtn" type="button">${t('calc')}</button>
-    </div>
-    <div id="result"></div>`;
   Object.assign(profile, p);
+  $('#view-check').innerHTML = `
+    <div class="grid-2">
+      <div class="card">
+        <div class="eyebrow">01 · ${t('tabCheck')}</div>
+        <h2 style="margin-top:6px">${t('checkTitle')}</h2><div class="muted">${t('checkSub')}</div>
+        <label class="field">${t('legal')}${seg('legal', [['individual', t('individual')], ['company', t('company')]], p.legal)}</label>
+        <label class="field">${t('activity')}${seg('activity', RULES.activities.map((a) => [a.id, L(a)]), p.activity)}</label>
+        <label class="field">${t('registered')}${seg('registered', [['yes', t('yes')], ['no', t('no')]], p.registered)}</label>
+        <label class="field">${t('turnover')}<input id="turnover" type="number" inputmode="numeric" min="0" step="1000" value="${esc(p.turnover ?? '')}" placeholder="1,200,000"></label>
+        <div class="row"><button class="btn ghost small" id="estBtn" type="button">🛒 ${t('estimate')}</button><button class="btn ghost small" data-go="creators" type="button">🎬 ${t('crEst')}</button></div>
+        <div id="estimator" hidden></div>
+        <label class="field">${t('margin')}: <span id="marginVal" style="color:var(--cyan)">${p.margin}%</span><input id="margin" type="range" min="5" max="60" step="5" value="${p.margin}"></label>
+        <label class="field">${t('gov')}<select id="gov"><option value="">${t('govNone')}</option>${RULES.governorates.map((g) => `<option value="${esc(g.en)}" ${p.gov === g.en ? 'selected' : ''}>${esc(L(g))}</option>`).join('')}</select></label>
+        <button class="btn" id="calcBtn" type="button" style="width:100%">${t('calc')} →</button>
+      </div>
+      <div class="sticky" id="result">${lastResult ? '' : `<div class="card"><div class="empty"><div class="ic">🧮</div>${t('resultEmpty')}</div></div>`}</div>
+    </div>`;
   if (lastResult) showResult();
 }
 
@@ -198,47 +243,54 @@ function renderEstimator() {
   const e = profile.est || {};
   const box = $('#estimator');
   box.hidden = false;
-  box.innerHTML = `<div class="card" style="background:var(--bg);margin-top:10px">
-    <h3 style="margin-top:0">${t('estTitle')}</h3><div class="muted">${t('estSub')}</div>
-    <div class="row"><label class="field" style="flex:1">${t('orders')}<input data-est="orders" type="number" min="0" value="${esc(e.orders ?? '')}" placeholder="120"></label>
-    <label class="field" style="flex:1">${t('aov')}<input data-est="aov" type="number" min="0" value="${esc(e.aov ?? '')}" placeholder="450"></label></div>
+  box.innerHTML = `<div class="card" style="background:rgba(0,0,0,.2);margin-top:14px">
+    <h3 style="margin-top:0">🛒 ${t('estTitle')}</h3><div class="muted">${t('estSub')}</div>
+    <div class="grid-2" style="gap:12px"><label class="field">${t('orders')}<input data-est="orders" type="number" min="0" value="${esc(e.orders ?? '')}" placeholder="120"></label>
+    <label class="field">${t('aov')}<input data-est="aov" type="number" min="0" value="${esc(e.aov ?? '')}" placeholder="450"></label>
     <label class="field">${t('cod')}<input data-est="cod" type="number" min="0" value="${esc(e.cod ?? '')}" placeholder="40000"></label>
-    <label class="field">${t('wallet')}<input data-est="wallet" type="number" min="0" value="${esc(e.wallet ?? '')}" placeholder="15000"></label>
+    <label class="field">${t('wallet')}<input data-est="wallet" type="number" min="0" value="${esc(e.wallet ?? '')}" placeholder="15000"></label></div>
     <label class="field">${t('ads')}<input data-est="ads" type="number" min="0" value="${esc(e.ads ?? '')}" placeholder="3000"></label>
     <div id="estOut"></div></div>`;
   updateEstimate();
 }
 function updateEstimate() {
   const e = profile.est = profile.est || {};
-  document.querySelectorAll('[data-est]').forEach((i) => (e[i.dataset.est] = i.value === '' ? undefined : Number(i.value)));
+  $$('[data-est]').forEach((i) => (e[i.dataset.est] = i.value === '' ? undefined : Number(i.value)));
   const fromOrders = (e.orders || 0) * (e.aov || 0) * 12;
   const fromPayments = ((e.cod || 0) + (e.wallet || 0)) * 12;
   const vals = [fromOrders, fromPayments].filter((x) => x > 0);
   const out = $('#estOut');
+  if (!out) return;
   if (!vals.length) { out.innerHTML = ''; return; }
   const lo = Math.min(...vals), hi = Math.max(...vals), mid = Math.round((lo + hi) / 2 / 1000) * 1000;
   const adsP = e.ads ? Math.round((e.ads * 12) / mid * 100) : null;
   out.innerHTML = `<div class="kpi"><div class="l">${t('estRange')}</div><div class="v">${fmt(lo)} – ${fmt(hi)}</div></div>
-    ${adsP !== null ? `<div class="alert ${adsP > 40 ? 'warn' : 'ok'}">${t('adsCheck').replace('{p}', adsP)}</div>` : ''}
-    <button class="btn small" id="useEst" data-v="${mid}" style="margin-top:8px" type="button">${t('useIt')}: ${fmt(mid)}</button>`;
+    ${adsP !== null ? `<div class="alert ${adsP > 40 ? 'warn' : 'ok'}">${fill(t('adsCheck'), { p: adsP })}</div>` : ''}
+    <button class="btn small" id="useEst" data-v="${mid}" style="margin-top:10px" type="button">${t('useIt')}: ${fmt(mid)}</button>`;
   saveProfile();
 }
 
+function compareBars(r) {
+  const max = Math.max(r.simp.tax, r.standard, 1);
+  const line = (label, v, cls) => `<div class="bar-line"><span>${label}</span><div class="trk"><div class="fl ${cls}" style="width:${Math.max(1.5, (v / max) * 100)}%"></div></div><span class="num">${fmt(v)}</span></div>`;
+  return `<div class="compare">${line(lang === 'ar' ? 'النظام المبسط' : 'Simplified', r.simp.tax, '')}${line(lang === 'ar' ? 'النظام العادي' : 'Standard', r.standard, 'alt')}</div>`;
+}
 function showResult() {
   const r = lastResult = evaluate(profile);
   const S = RULES.simplified;
-  let html = `<div class="card"><h2>${t('resultTitle')}</h2>
-    <div class="alert ${r.eligible ? 'ok' : 'bad'}" style="font-weight:600">${r.eligible ? t('eligible') : t('notEligible')}</div>
-    ${r.reasons.length ? `<div class="muted" style="margin-top:6px">${t('why')}: ${r.reasons.map(esc).join(' · ')}</div>` : ''}`;
+  let html = `<div class="card glow"><div class="eyebrow">02 · ${t('resultTitle')}</div>
+    <div class="alert ${r.eligible ? 'ok' : 'bad'}" style="font-weight:600;font-size:15px">${r.eligible ? t('eligible') : t('notEligible')}</div>
+    ${r.reasons.length ? `<div class="muted" style="margin-top:8px">${t('why')}: ${r.reasons.map(esc).join(' · ')}</div>` : ''}`;
   if (r.eligible) {
-    html += `<div class="kpis">
-      <div class="kpi"><div class="l">${t('simplifiedTax')} (${t('rate')} ${pct(r.simp.rate)})</div><div class="v">${fmt(r.simp.tax)}</div></div>
-      <div class="kpi"><div class="l">${t('standardTax')}</div><div class="v">${fmt(r.standard)}</div></div></div>
-      ${r.saving > 0 ? `<div class="save"><div style="font-size:13px">${t('youSave')}</div><div class="big">${fmt(r.saving)} ${t('perYear')}</div></div>` : ''}
-      <div class="ref">${esc(L(S, 'basis_'))} · ${esc(S.source.label)}</div>`;
+    html += `${r.saving > 0 ? `<div class="save"><div class="l">${t('youSave')}</div><div class="big">${fmt(r.saving)} <span style="font-size:16px;font-weight:600">${t('perYear')}</span></div></div>` : ''}
+      <div class="kpis">
+        <div class="kpi"><div class="l">${t('simplifiedTax')}</div><div class="v" style="color:var(--cyan)">${fmt(r.simp.tax)}</div><div class="ref">${t('rate')} ${pct(r.simp.rate)}</div></div>
+        <div class="kpi"><div class="l">${t('standardTax')}</div><div class="v">${fmt(r.standard)}</div><div class="ref">${esc(L(RULES.personal, 'note_'))}</div></div></div>
+      ${compareBars(r)}
+      <div class="ref" style="margin-top:8px">${esc(L(S, 'basis_'))} · ${esc(S.source.label)}</div>`;
   }
-  if (r.vat) html += `<div class="alert warn">⚠️ ${r.vat === 'over' ? t('vatAlertOver') : t('vatAlertNear')} (${fmt(RULES.vat.threshold)}) <span class="ref">${esc(RULES.vat.source.label)}</span></div>`;
-  html += `<div class="row" style="margin-top:12px"><button class="btn" id="reportBtn" type="button">${t('report')}</button><button class="btn ghost" data-go="register" type="button">${t('startReg')}</button></div></div>`;
+  if (r.vat) html += `<div class="alert warn">⚠️ ${r.vat === 'over' ? t('vatAlertOver') : t('vatAlertNear')} (${fmt(RULES.vat.threshold)})<div class="ref">${esc(RULES.vat.source.label)}</div></div>`;
+  html += `<div class="row" style="margin-top:16px"><button class="btn" id="reportBtn" type="button">${t('report')}</button><button class="btn ghost" data-go="register" type="button">${t('startReg')}</button></div></div>`;
   $('#result').innerHTML = html;
 }
 
@@ -266,9 +318,68 @@ function openReport() {
     <h3>${t('repRefs')}</h3>
     <ul class="ref">${refs.map((s) => `<li>${esc(s.label)}${s.url ? ` (${esc(s.url)})` : ''}</li>`).join('')}</ul>
     <p class="muted">${t('repNote')}</p>
-    <div class="row noprint"><button class="btn" onclick="print()" type="button">${t('print')}</button><button class="btn ghost" id="backBtn" type="button">${t('back')}</button></div>
+    <div class="row noprint"><button class="btn" onclick="print()" type="button">${t('print')}</button><button class="btn ghost" id="backBtn" type="button" style="color:#14213d;border-color:#cbd5e1">${t('back')}</button></div>
   </div>`;
   $('#report').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ---------------- creators ----------------
+function renderCreators() {
+  if (!RULES?.creators) return;
+  const C = RULES.creators;
+  const c = profile.cr || {};
+  $('#view-creators').innerHTML = `
+    <div class="hero">
+      <div class="eyebrow">🎬 ${t('crEyebrow')}</div>
+      <h1>${t('crTitle')}<br><span class="grad-text">${t('crTitle2')}</span></h1>
+      <p>${t('crBody')}</p>
+      <div class="platforms"><span>▶️ YouTube</span><span>🎵 TikTok</span><span>📸 Instagram</span><span>📘 Facebook</span><span>🎙️ Podcasts</span><span>✍️ Blogs</span></div>
+    </div>
+    <div class="section-title"><h3>${t('crFacts')}</h3></div>
+    <div class="grid-2" style="margin-bottom:6px">${C.facts.map((f, i) => `
+      <div class="card fact" style="margin:0">
+        <div class="num grad-text">0${i + 1}</div>
+        <div><div class="row"><b style="font-size:15.5px">${f.icon} ${esc(L(f, 'title_'))}</b>${f.status === 'announced' ? `<span class="tag violet">${t('stAnnouncedShort')}</span>` : ''}</div>
+        <p>${esc(L(f, 'body_'))}</p>
+        <div class="ref">${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.ref)}</a>` : esc(f.ref)} · ${t('effective')} ${esc(dateStr(f.effective))}</div></div>
+      </div>`).join('')}</div>
+    <div class="grid-2" style="margin-top:20px">
+      <div class="card">
+        <div class="eyebrow">🧮 ${t('crEst')}</div>
+        <div class="muted" style="margin-top:6px">${t('crEstSub')}</div>
+        <div class="grid-2" style="gap:12px">
+          <label class="field">${t('crPlatforms')}<input data-cr="usd" type="number" min="0" value="${esc(c.usd ?? '')}" placeholder="800"><span class="ref">${t('crPlatformsHint')}</span></label>
+          <label class="field">${t('crFx')}<input data-cr="fx" type="number" min="0" step="0.1" value="${esc(c.fx ?? '')}" placeholder="—"></label>
+          <label class="field">${t('crDeals')}<input data-cr="deals" type="number" min="0" value="${esc(c.deals ?? '')}" placeholder="3"></label>
+          <label class="field">${t('crDealAvg')}<input data-cr="dealAvg" type="number" min="0" value="${esc(c.dealAvg ?? '')}" placeholder="15000"></label>
+        </div>
+        <label class="field">${t('crOther')}<input data-cr="other" type="number" min="0" value="${esc(c.other ?? '')}" placeholder="5000"></label>
+      </div>
+      <div class="sticky">
+        <div class="card glow" id="crOut"></div>
+        <div class="card"><h4 class="eyebrow" style="margin:0 0 10px">💬 ${t('crAsk')}</h4>
+          <div class="chips">${(C['questions_' + lang] || []).map((q) => `<button data-ask="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>
+      </div>
+    </div>`;
+  updateCreator();
+}
+function updateCreator() {
+  const c = profile.cr = profile.cr || {};
+  $$('[data-cr]').forEach((i) => (c[i.dataset.cr] = i.value === '' ? undefined : Number(i.value)));
+  saveProfile();
+  const out = $('#crOut'); if (!out) return;
+  const a = (c.usd || 0) * (c.fx || 0) * 12, b = (c.deals || 0) * (c.dealAvg || 0) * 12, o = (c.other || 0) * 12;
+  const total = a + b + o;
+  if (!total) { out.innerHTML = `<div class="empty"><div class="ic">🎬</div>${t('crEstSub')}</div>`; return; }
+  const simp = total <= RULES.simplified.maxTurnover ? simplifiedFor(total) : null;
+  const vat = total >= RULES.vat.threshold ? 'over' : total >= RULES.vat.threshold * RULES.vat.warnAt ? 'near' : null;
+  out.innerHTML = `<div class="eyebrow">${t('crAnnual')}</div>
+    <div class="big grad-text" style="margin:6px 0">${fmt(total)} <span style="font-size:16px">EGP</span></div>
+    <div class="ref">${fill(t('crBreak'), { a: fmt(a), b: fmt(b), c: fmt(o) })}</div>
+    ${simp ? `<div class="kpi" style="margin-top:14px"><div class="l">${t('crTax')}</div><div class="v" style="color:var(--cyan)">${fmt(simp.tax)} <span style="font-size:13px;color:var(--ink-2)">${t('perYear')} · ${pct(simp.rate)}</span></div><div class="ref">${esc(RULES.simplified.source.label)}</div></div>`
+      : `<div class="alert bad">${esc(L(RULES.simplified, 'overLimit_'))}</div>`}
+    ${vat ? `<div class="alert warn">⚠️ ${vat === 'over' ? t('vatAlertOver') : t('vatAlertNear')} (${fmt(RULES.vat.threshold)})</div>` : ''}
+    <button class="btn" id="crUse" data-v="${Math.round(total)}" type="button" style="margin-top:14px;width:100%">${t('crUse')}</button>`;
 }
 
 // ---------------- registration ----------------
@@ -277,30 +388,41 @@ function renderRegister() {
   const R = RULES.registration;
   const all = R.steps.length;
   $('#view-register').innerHTML = `
-    <div class="card"><h2>${t('regTitle')}</h2><div class="muted">${t('regSub')}</div></div>
-    <div class="card"><h3 style="margin-top:0">${t('docs')}</h3><ul>${R.documents.map((d) => `<li>${esc(L(d))}</li>`).join('')}</ul></div>
-    <div class="card"><ol class="steps">${R.steps.map((s, i) => `
-      <li class="${regDone.has(i) ? 'done' : ''}"><b>${esc(L(s, 'title_'))}</b><div>${esc(L(s, 'body_'))}</div>
-      ${s.ref ? `<div class="ref">${esc(s.ref)}</div>` : ''}
-      ${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener" class="ref">${esc(s.url.replace(/^https?:\/\//, ''))}</a>` : ''}
-      <div class="act">${regDone.has(i) ? '' : `<button class="btn small ghost" data-step="${i}" type="button">${t('markDone')}</button>`}</div></li>`).join('')}</ol>
-      ${regDone.size === all ? `<div class="alert ok">${t('regDone')}</div>` : ''}
-      <div class="ref" style="margin-top:8px">${esc(R.source.label)}</div></div>`;
+    <div class="grid-2">
+      <div class="card">
+        <div class="eyebrow">${t('regTitle')}</div>
+        <div class="muted" style="margin:6px 0 4px">${t('regSub')}</div>
+        <div class="progress"><div style="width:${(regDone.size / all) * 100}%"></div></div>
+        <div class="ref" style="margin:6px 0 18px">${fill(t('progress'), { a: fmt(regDone.size), b: fmt(all) })}</div>
+        <ol class="steps">${R.steps.map((s, i) => `
+          <li class="${regDone.has(i) ? 'done' : ''}"><b>${esc(L(s, 'title_'))}</b><div class="muted">${esc(L(s, 'body_'))}</div>
+          ${s.ref ? `<div class="ref" style="margin-top:4px">⚖️ ${esc(s.ref)}</div>` : ''}
+          ${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener" class="ref">${esc(s.url.replace(/^https?:\/\//, ''))} ↗</a>` : ''}
+          <div class="act">${regDone.has(i) ? '' : `<button class="btn small ghost" data-step="${i}" type="button">${t('markDone')}</button>`}</div></li>`).join('')}</ol>
+        ${regDone.size === all ? `<div class="alert ok">${t('regDone')}</div>` : ''}
+      </div>
+      <div class="sticky">
+        <div class="card"><div class="eyebrow">📂 ${t('docs')}</div><ul style="padding-inline-start:20px;color:var(--ink-2)">${R.documents.map((d) => `<li style="margin:6px 0">${esc(L(d))}</li>`).join('')}</ul>
+          <div class="ref">${esc(R.source.label)}</div></div>
+        <div class="card"><div class="feat"><div class="i">☎️</div><div><b>${esc(L(RULES.hotline, 'label_'))}</b><a href="${esc(RULES.hotline.url)}" target="_blank" rel="noopener">${esc(RULES.hotline.url.replace(/^https?:\/\//, ''))}</a></div></div></div>
+      </div>
+    </div>`;
 }
 
-// ---------------- ideas ----------------
+// ---------------- benefits + roadmap ----------------
 function renderMore() {
   if (!RULES) return;
-  const ideas = RULES.ideas;
   $('#view-more').innerHTML = `
-    <a href="/dashboard" class="card" style="display:block;text-decoration:none;background:var(--ink);color:#fff"><b>📊 ${t('dashLink')}</b><div style="opacity:.8;font-size:13px">${t('dashSub')}</div></a>
-    <div class="card"><h2>${t('benefitsTitle')}</h2><ul>${RULES.benefits.map((b) => `<li>${esc(L(b))} <span class="ref">${esc(b.ref || '')}</span></li>`).join('')}</ul></div>
-    <h3>${t('moreTitle')}</h3>
-    ${ideas.map((i) => `<div class="card idea"><div class="ic">${i.icon}</div><div style="flex:1">
-      <div class="row" style="justify-content:space-between"><b>${esc(L(i, 'title_'))}</b><span class="tag ${i.live ? '' : 'soon'}">${i.live ? t('live') : t('soon')}</span></div>
+    <a href="/dashboard" class="dash-cta"><div class="ic">📊</div><div style="flex:1"><b style="font-size:17px">${t('dashLink')}</b><div class="muted">${t('dashSub')}</div></div><span style="font-size:22px">${lang === 'ar' ? '←' : '→'}</span></a>
+    <div class="card"><div class="eyebrow">${t('benefitsTitle')}</div><div class="muted" style="margin:4px 0 14px">${t('benefitsSub')}</div>
+      <div class="benefits">${RULES.benefits.map((b) => `<div>✦ ${esc(L(b))}<div class="ref" style="margin-top:4px">${esc(b.ref || '')}</div></div>`).join('')}</div></div>
+    <div class="section-title"><h3>${t('moreTitle')}</h3><span class="muted">${t('ideasSub')}</span></div>
+    <div class="grid-3">${RULES.ideas.map((i) => `<div class="card idea">
+      <div class="top"><div class="ic">${i.icon}</div><span class="tag ${i.live ? '' : 'soon'}">${i.live ? '● ' + t('live') : t('soon')}</span></div>
+      <b style="font-size:15px">${esc(L(i, 'title_'))}</b>
       <div class="muted">${esc(L(i, 'body_'))}</div>
       ${i.mock === 'whatsapp' ? `<div class="phone">${(i['chat_' + lang] || []).map((m, k) => `<div class="b ${k % 2 ? '' : 'u'}">${esc(m)}</div>`).join('')}</div>` : ''}
-    </div></div>`).join('')}`;
+    </div>`).join('')}</div>`;
 }
 
 // ---------------- events ----------------
@@ -310,6 +432,7 @@ document.addEventListener('click', (e) => {
   if (el.dataset.ask) return ask(el.dataset.ask);
   if (el.dataset.view) return show(el.dataset.view);
   if (el.dataset.go) return show(el.dataset.go);
+  if (el.dataset.action === 'lang') { lang = lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('lang', lang); return applyLang(); }
   if (el.classList.contains('cite')) {
     const row = el.closest('.msg')?.querySelector(`[data-src="${el.dataset.n}"]`);
     if (row) { row.classList.add('hl'); setTimeout(() => row.classList.remove('hl'), 1500); }
@@ -317,14 +440,18 @@ document.addEventListener('click', (e) => {
   }
   const segEl = el.closest('[data-seg]');
   if (segEl) { profile[segEl.dataset.seg] = el.dataset.v; segEl.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === el)); saveProfile(); return; }
-  if (el.id === 'langBtn') { lang = lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('lang', lang); return applyLang(); }
   if (el.id === 'sendBtn') { const v = $('#q').value; $('#q').value = ''; return ask(v); }
   if (el.id === 'estBtn') return renderEstimator();
   if (el.id === 'useEst') { $('#turnover').value = el.dataset.v; profile.turnover = Number(el.dataset.v); $('#estimator').hidden = true; saveProfile(); return; }
+  if (el.id === 'crUse') {
+    Object.assign(profile, { activity: 'creator', turnover: Number(el.dataset.v) }); saveProfile();
+    renderCheck(); show('check'); $('#calcBtn').click(); return;
+  }
   if (el.id === 'calcBtn') {
     profile.turnover = Number($('#turnover').value) || 0; profile.gov = $('#gov').value; saveProfile();
     showResult(); event('eligibility_checked');
-    return $('#result').scrollIntoView({ behavior: 'smooth' });
+    if (innerWidth < 860) $('#result').scrollIntoView({ behavior: 'smooth' });
+    return;
   }
   if (el.id === 'reportBtn') return openReport();
   if (el.id === 'backBtn') return showResult();
@@ -337,18 +464,19 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('input', (e) => {
   if (e.target.dataset.est !== undefined) updateEstimate();
+  if (e.target.dataset.cr !== undefined) updateCreator();
   if (e.target.id === 'margin') { profile.margin = Number(e.target.value); $('#marginVal').textContent = e.target.value + '%'; saveProfile(); }
 });
-$('#q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { $('#sendBtn').click(); } });
+window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (VIEWS.includes(v) && v !== current) show(v); });
 
 // Voice input: browser speech recognition where available (Chrome/Edge), Egyptian Arabic by default.
 function voice() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) return alert(lang === 'ar' ? 'المتصفح ده مش بيدعم الإدخال الصوتي. جرب Chrome.' : 'This browser does not support voice input. Try Chrome.');
   const r = new SR(); r.lang = lang === 'ar' ? 'ar-EG' : 'en-US'; r.interimResults = false;
-  $('#micBtn').textContent = '⏺';
+  $('#micBtn').classList.add('rec');
   r.onresult = (ev) => { $('#q').value = ev.results[0][0].transcript; };
-  r.onend = () => { $('#micBtn').textContent = '🎤'; if ($('#q').value.trim()) $('#sendBtn').click(); };
+  r.onend = () => { $('#micBtn').classList.remove('rec'); if ($('#q').value.trim()) $('#sendBtn').click(); };
   r.start();
 }
 
@@ -356,12 +484,15 @@ fetch('/api/rules').then((r) => r.json()).then((rules) => {
   RULES = rules;
   const qs = new URLSearchParams(location.search);
   if (qs.get('lang')) lang = qs.get('lang') === 'en' ? 'en' : 'ar';
-  // ?sample=1 pre-fills an example online seller, handy for live demos.
-  if (qs.get('sample')) Object.assign(profile, { legal: 'individual', activity: 'online', registered: 'no', turnover: 1200000, margin: 25, gov: 'Giza' });
+  // ?sample=1 pre-fills an example online seller (and an example creator), handy for live demos.
+  if (qs.get('sample')) {
+    Object.assign(profile, { legal: 'individual', activity: 'online', registered: 'no', turnover: 1200000, margin: 25, gov: 'Giza' });
+    profile.cr = { usd: 800, fx: 50, deals: 3, dealAvg: 15000, other: 5000 };
+  }
+  const view = location.hash.slice(1);
+  current = VIEWS.includes(view) ? view : 'chat';
   applyLang();
-  const view = location.hash.slice(1) || 'chat';
-  show(['chat', 'check', 'register', 'more'].includes(view) ? view : 'chat');
-  if (qs.get('sample') && view === 'check') showResult();
-  if (qs.get('report') && view === 'check') openReport();
+  if (qs.get('sample') && current === 'check') showResult();
+  if (qs.get('report') && current === 'check') openReport();
   if (qs.get('q')) ask(qs.get('q'));
 });

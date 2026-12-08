@@ -4,26 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daleel | Tax Authority insights dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 <style>
-  body { background: var(--bg); }
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 16px; }
+  .wrap { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 24px; }
+  header.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 14px; padding: 16px 28px; border-bottom: 1px solid var(--line); background: rgba(5,7,15,.7); backdrop-filter: blur(14px); }
+  header.top h1 { font-size: 18px; margin: 0; } header.top small { color: var(--ink-2); font-size: 12px; } header.top .spacer { flex: 1; }
+  header.top label { color: var(--ink-2); }
+  .banner { position: relative; z-index: 1; padding: 7px 28px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
   .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 12px; }
-  .tile .v { font-size: 30px; font-weight: 800; }
+  .tile .v { font-size: 34px; font-weight: 700; letter-spacing: -.5px; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .tile .l { color: var(--ink-2); font-size: 13px; }
   .bar-row { display: grid; grid-template-columns: 150px 1fr 54px; gap: 8px; align-items: center; font-size: 13px; margin: 6px 0; }
-  .bar-row .track { height: 14px; position: relative; }
-  .bar-row .fill { height: 100%; background: var(--chart); border-radius: 0 4px 4px 0; min-width: 2px; }
+  .bar-row .track { height: 14px; position: relative; background: rgba(255,255,255,.03); border-radius: 4px; }
+  .bar-row .fill { height: 100%; background: var(--chart); border-radius: 0 4px 4px 0; min-width: 2px; box-shadow: 0 0 12px rgba(34,211,238,.35); }
   .bar-row .n { text-align: end; font-variant-numeric: tabular-nums; color: var(--ink); }
   .bar-row .lbl { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .funnel .bar-row .lbl { white-space: normal; }
   .funnel .drop { display: block; }
-  .bar-row:hover .fill { filter: brightness(.88); }
+  .bar-row:hover .fill { filter: brightness(1.15); }
   .funnel .drop { font-size: 11.5px; color: var(--bad); }
   svg text { font-size: 11px; fill: var(--ink-2); }
-  .tip { position: fixed; pointer-events: none; background: var(--ink); color: #fff; font-size: 12px; padding: 4px 8px; border-radius: 6px; display: none; z-index: 9; }
-  .insight { border-inline-start: 4px solid var(--accent); }
+  .tip { position: fixed; pointer-events: none; background: #111a30; border: 1px solid var(--line-2); color: var(--ink); font-size: 12px; padding: 4px 8px; border-radius: 6px; display: none; z-index: 9; }
+  .insight { border-color: rgba(139,92,246,.45); background: linear-gradient(160deg, rgba(139,92,246,.14), rgba(34,211,238,.04)); }
+  .insight b { color: #fff; }
   details summary { cursor: pointer; color: var(--ink-2); font-size: 13px; }
   table.data { width: 100%; border-collapse: collapse; font-size: 12.5px; }
   table.data td, table.data th { border-bottom: 1px solid var(--line); padding: 4px; text-align: start; }
@@ -35,7 +41,7 @@
   <div><h1>Daleel insights: Tax Authority view</h1><small>Anonymous, aggregated. No question text or personal data is stored.</small></div>
   <div class="spacer"></div>
   <label style="font-size:13px"><input type="checkbox" id="sample" checked> include sample data</label>
-  <a class="pill-btn" href="/" style="text-decoration:none">← App</a>
+  <a class="pill-btn" href="/" style="text-decoration:none">← Back to app</a>
 </header>
 <div class="banner">Concept demo. With "include sample data" on, the charts mix the app's real anonymous counts with illustrative sample data.</div>
 <div class="wrap">
@@ -66,10 +72,10 @@ function line(el, pts) {
   const x = (i) => P + (i * (W - P - 8)) / (pts.length - 1), y = (n) => H - P - (n / max) * (H - P - 10);
   const d = pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.n).toFixed(1)}`).join('');
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Questions per day">
-    <line x1="${P}" x2="${W - 8}" y1="${H - P}" y2="${H - P}" stroke="#e3e8f0"/><text x="${P - 4}" y="${y(max) + 4}" text-anchor="end">${max}</text><text x="${P - 4}" y="${H - P + 4}" text-anchor="end">0</text>
+    <line x1="${P}" x2="${W - 8}" y1="${H - P}" y2="${H - P}" stroke="rgba(255,255,255,.12)"/><text x="${P - 4}" y="${y(max) + 4}" text-anchor="end">${max}</text><text x="${P - 4}" y="${H - P + 4}" text-anchor="end">0</text>
     <path d="${d}" fill="none" stroke="var(--chart)" stroke-width="2"/>
-    ${pts.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.n)}" r="4" fill="var(--chart)" stroke="#fff" stroke-width="2"/><rect x="${x(i) - 14}" y="0" width="28" height="${H}" fill="transparent" data-tip="${p.day}: ${p.n} questions"/>`).join('')}
-    ${pts.map((p, i) => (i % 3 === 0 || i === pts.length - 1) ? `<text x="${x(i)}" y="${H - 8}" text-anchor="${i === pts.length - 1 ? 'end' : 'middle'}">${p.day}</text>` : '').join('')}
+    ${pts.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.n)}" r="4" fill="var(--chart)" stroke="#0d1324" stroke-width="2"/><rect x="${x(i) - 14}" y="0" width="28" height="${H}" fill="transparent" data-tip="${p.day}: ${p.n} questions"/>`).join('')}
+    ${pts.map((p, i) => ((i % 3 === 0 && pts.length - 1 - i >= 2) || i === pts.length - 1) ? `<text x="${x(i)}" y="${H - 8}" text-anchor="${i === pts.length - 1 ? 'end' : 'middle'}">${p.day}</text>` : '').join('')}
   </svg>`;
 }
 async function load() {
