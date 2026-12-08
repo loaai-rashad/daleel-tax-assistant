@@ -339,7 +339,7 @@
   ],
   "ideas": [
     {
-      "icon": "💬",
+      "icon": "chat",
       "live": true,
       "title_en": "Cited chat in Egyptian Arabic and English",
       "title_ar": "شات بالعامية المصرية والإنجليزي مع المصادر",
@@ -347,7 +347,7 @@
       "body_ar": "بيجاوب من المصادر الرسمية بس، بيذكر المرجع وتاريخ سريانه، بينبه لو التسهيل انتهى، وبيحوّلك للمصلحة لما ميبقاش متأكد."
     },
     {
-      "icon": "🧮",
+      "icon": "calculator",
       "live": true,
       "title_en": "Eligibility checker and savings calculator",
       "title_ar": "فحص الأهلية وحاسبة التوفير",
@@ -355,7 +355,7 @@
       "body_ar": "محرك قواعد بشرائح القانون 6 لسنة 2025. بيشتغل على جهازك، فأرقامك مش بتطلع منه."
     },
     {
-      "icon": "🛒",
+      "icon": "cart",
       "live": true,
       "title_en": "Revenue estimator for online sellers",
       "title_ar": "حاسبة الإيرادات للبيع أونلاين",
@@ -363,7 +363,7 @@
       "body_ar": "الطلبات × متوسط القيمة، وتحصيلات الشحن والمحافظ وإنستاباي، والإعلانات للمراجعة."
     },
     {
-      "icon": "📄",
+      "icon": "file",
       "live": true,
       "title_en": "Personal facilitation report",
       "title_ar": "تقرير التسهيلات الشخصي",
@@ -371,7 +371,7 @@
       "body_ar": "صفحة واحدة: النظام المناسب، الضريبة التقديرية، خطواتك الجاية والمراجع. اطبعه أو احفظه PDF."
     },
     {
-      "icon": "🎤",
+      "icon": "mic",
       "live": true,
       "title_en": "Voice questions",
       "title_ar": "أسئلة بالصوت",
@@ -379,7 +379,7 @@
       "body_ar": "دوس على المايك واسأل بالعامية (في كروم). الجاي: رد صوتي وفويس نوت على واتساب."
     },
     {
-      "icon": "📊",
+      "icon": "chart",
       "live": true,
       "title_en": "Ministry / Tax Authority dashboard",
       "title_ar": "لوحة وزارة المالية ومصلحة الضرائب",
@@ -387,7 +387,7 @@
       "body_ar": "أكتر نقط اللخبطة، مسار التسجيل وفين الناس بتقف، حسب النشاط والمحافظة. من غير أي بيانات شخصية."
     },
     {
-      "icon": "🟢",
+      "icon": "message",
       "live": false,
       "mock": "whatsapp",
       "title_en": "WhatsApp assistant and auto-bookkeeping",
@@ -408,7 +408,7 @@
       ]
     },
     {
-      "icon": "📷",
+      "icon": "camera",
       "live": false,
       "title_en": "Document reading (OCR)",
       "title_ar": "قراءة المستندات بالكاميرا",
@@ -416,7 +416,7 @@
       "body_ar": "صوّر إخطار ضريبي أو فاتورة أو مستخرج سجل تجاري، والمساعد يشرحهولك ببساطة ويملا بياناتك."
     },
     {
-      "icon": "⏰",
+      "icon": "bell",
       "live": false,
       "title_en": "Deadline reminders",
       "title_ar": "تذكير بالمواعيد",
@@ -424,7 +424,7 @@
       "body_ar": "الإقرار السنوي قبل 31 مارس، القيمة المضافة كل 3 شهور، وتنبيه قبل ما تسهيل يقفل (زي إنهاء المنازعات اللي بيخلص 31 ديسمبر 2026)."
     },
     {
-      "icon": "🧑‍💼",
+      "icon": "users",
       "live": false,
       "title_en": "Staff and accountant mode",
       "title_ar": "وضع موظفي المصلحة والمحاسبين",
@@ -432,7 +432,7 @@
       "body_ar": "مسار داخلي لموظفي المصلحة وخدمة المستثمرين أثناء المقابلات، وفحص أهلية جماعي للمحاسبين اللي عندهم عملاء كتير."
     },
     {
-      "icon": "🎬",
+      "icon": "video",
       "live": true,
       "title_en": "Creator mode",
       "title_ar": "وضع صناع المحتوى",
@@ -443,7 +443,7 @@
   "creators": {
     "facts": [
       {
-        "icon": "🧾",
+        "icon": "receipt",
         "status": "in_force",
         "effective": "2022-10-24",
         "title_en": "Creators must register",
@@ -454,7 +454,7 @@
         "url": "https://eta.gov.eg/ar/news/altjart-alalktrwnyt-wsnat-almhtwy"
       },
       {
-        "icon": "🤝",
+        "icon": "badge",
         "status": "in_force",
         "effective": "2026-09-06",
         "title_en": "Brands now need your tax number",
@@ -465,7 +465,7 @@
         "url": "https://www.sfegypt.com/53280"
       },
       {
-        "icon": "📉",
+        "icon": "trend",
         "status": "in_force",
         "effective": "2025-03-01",
         "title_en": "0.4%–1.5% of revenue, not profit",
@@ -476,7 +476,7 @@
         "url": "https://www.eta.gov.eg/sites/default/files/2025-02/law_no.6.of_.2025.pdf"
       },
       {
-        "icon": "🚀",
+        "icon": "megaphone",
         "status": "announced",
         "effective": "2026-12-01",
         "title_en": "A package for creative work is coming",

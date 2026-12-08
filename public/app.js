@@ -28,7 +28,8 @@ function applyLang() {
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   $$('[data-t]').forEach((el) => (el.textContent = t(el.dataset.t)));
   $$('[data-html]').forEach((el) => (el.innerHTML = t(el.dataset.html)));
-  $$('[data-action=lang]').forEach((el) => (el.textContent = '🌐 ' + t('langBtn')));
+  $$('[data-action=lang]').forEach((el) => (el.innerHTML = ic('globe', 'sm') + ' ' + t('langBtn')));
+  $$('[data-icon]').forEach((el) => (el.innerHTML = ic(el.dataset.icon)));
   renderAll();
   show(current, false);
 }
@@ -44,8 +45,8 @@ function show(view, scroll = true) {
 function renderAll() { renderChat(); renderCheck(); renderCreators(); renderRegister(); renderMore(); }
 
 // ---------------- chat ----------------
-function starterButtons(list, label) {
-  return list.map((q) => `<button data-ask="${esc(q)}"><small>${esc(label)}</small>${esc(q)}</button>`).join('');
+function starterButtons(list, label, icon) {
+  return list.map((q) => `<button data-ask="${esc(q)}"><small>${ic(icon, 'sm')} ${esc(label)}</small>${esc(q)}</button>`).join('');
 }
 function renderChat() {
   const v = $('#view-chat');
@@ -56,32 +57,31 @@ function renderChat() {
       <div class="chat-col">
         <div id="starter" ${history.length ? 'hidden' : ''}>
           <div class="hero">
-            <div class="eyebrow">${t('heroEyebrow')}</div>
-            <h1>${t('heroTitle')}<br><span class="grad-text">${t('heroTitle2')}</span></h1>
+            <h1>${t('heroTitle')} ${t('heroTitle2')}</h1>
             <p>${t('heroBody')}</p>
-            <div class="badges"><span class="badge">${t('b1')}</span><span class="badge">${t('b2')}</span><span class="badge">${t('b3')}</span><span class="badge">${t('b4')}</span></div>
+            <div class="badges"><span class="badge">${ic('scale', 'sm')}${t('b1')}</span><span class="badge">${ic('calendar', 'sm')}${t('b2')}</span><span class="badge">${ic('phone', 'sm')}${t('b3')}</span><span class="badge">${ic('lock', 'sm')}${t('b4')}</span></div>
           </div>
           <div class="starter-grid">
-            ${starterButtons(t('q').slice(0, 2), t('catTax'))}
-            ${starterButtons(t('m').slice(0, 2), t('catFear'))}
-            ${starterButtons(cq.slice(0, 2), t('catCreators'))}
+            ${starterButtons(t('q').slice(0, 2), t('catTax'), 'receipt')}
+            ${starterButtons(t('m').slice(0, 2), t('catFear'), 'shield')}
+            ${starterButtons(cq.slice(0, 2), t('catCreators'), 'video')}
           </div>
         </div>
         <div class="chat-wrap" id="chat">${msgs}</div>
         <div class="composer noprint">
           <div class="box">
-            <button class="mic" id="micBtn" title="Voice" type="button">🎤</button>
+            <button class="mic" id="micBtn" title="Voice" type="button">${ic('mic')}</button>
             <input id="q" autocomplete="off" placeholder="${esc(t('placeholder'))}">
-            <button class="btn" id="sendBtn" type="button">${t('send')} ➤</button>
+            <button class="btn" id="sendBtn" type="button">${t('send')} ${ic('send', 'sm')}</button>
           </div>
         </div>
       </div>
       <aside class="panel sticky">
         <div class="card"><h4>${t('panelSources')}</h4><div id="srcPanel">${srcPanel()}</div></div>
         <div class="card"><h4>${t('panelHow')}</h4>
-          <div class="feat"><div class="i">⚖️</div><div><b>${t('f1t')}</b>${t('f1')}</div></div>
-          <div class="feat"><div class="i">🧮</div><div><b>${t('f2t')}</b>${t('f2')}</div></div>
-          <div class="feat"><div class="i">☎️</div><div><b>${t('f3t')}</b>${t('f3')}</div></div>
+          <div class="feat"><div class="i-wrap">${ic('scale')}</div><div><b>${t('f1t')}</b>${t('f1')}</div></div>
+          <div class="feat"><div class="i-wrap">${ic('calculator')}</div><div><b>${t('f2t')}</b>${t('f2')}</div></div>
+          <div class="feat"><div class="i-wrap">${ic('phone')}</div><div><b>${t('f3t')}</b>${t('f3')}</div></div>
         </div>
       </aside>
     </div>`;
@@ -133,18 +133,18 @@ async function ask(question) {
       const used = new Set([...clean.matchAll(/\[(\d{1,2})\]/g)].map((m) => +m[1]));
       const list = sources.filter((s) => used.has(s.n));
       if (list.length) html += `<div class="sources"><b>${t('sources')}</b>${list.map((s) => `<div data-src="${s.n}">[${s.n}] ${statusTag(s)} ${esc(s.title)}: ${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.cite)}</a>` : esc(s.cite)} <span class="ref">· ${t('effective')} ${esc(dateStr(s.effective))}</span></div>`).join('')}</div>`;
-      html += `<div class="ref" style="margin-top:8px">ℹ️ ${t('disclaimer')}</div>`;
+      html += `<div class="ref" style="margin-top:8px">${ic('info', 'sm')} ${t('disclaimer')}</div>`;
       lastSources = list.length ? list : sources;
       const panel = $('#srcPanel'); if (panel) panel.innerHTML = srcPanel();
     }
     if (final && handoff && RULES?.hotline) {
       const asked = history.filter((h) => h.role === 'user').map((h) => h.text);
-      html += `<div class="handoff">☎️ ${t('handoff')}<br><b>${esc(L(RULES.hotline, 'label_'))}</b> · <a href="tel:${esc(RULES.hotline.phone)}">${esc(RULES.hotline.phone)}</a> · <a href="${esc(RULES.hotline.url)}" target="_blank" rel="noopener">${esc(RULES.hotline.url.replace(/^https?:\/\//, ''))}</a>
+      html += `<div class="handoff">${ic('phone', 'sm')} ${t('handoff')}<br><b>${esc(L(RULES.hotline, 'label_'))}</b> · <a href="tel:${esc(RULES.hotline.phone)}">${esc(RULES.hotline.phone)}</a> · <a href="${esc(RULES.hotline.url)}" target="_blank" rel="noopener">${esc(RULES.hotline.url.replace(/^https?:\/\//, ''))}</a>
         <details><summary>${t('handoffSummary')}</summary><div class="ref" style="margin-top:4px">${t('handoffNote')}</div><ul>${asked.map((q) => `<li>${esc(q)}</li>`).join('')}</ul>${actName() ? `<div class="ref">${t('activity')}: ${esc(actName())}</div>` : ''}</details></div>`;
       event('handoff_shown');
     }
-    if (final && followups.length) html += `<div class="chips" style="margin-top:12px">${followups.map((q) => `<button data-ask="${esc(q)}">↩︎ ${esc(q)}</button>`).join('')}</div>`;
-    if (final && model) html += `<div class="model-tag">⚡ ${esc(model)}</div>`;
+    if (final && followups.length) html += `<div class="chips" style="margin-top:12px">${followups.map((q) => `<button data-ask="${esc(q)}">${ic('reply', 'sm flip')} ${esc(q)}</button>`).join('')}</div>`;
+    if (final && model) html += `<div class="model-tag">${esc(model)}</div>`;
     b.innerHTML = html;
   };
 
@@ -222,19 +222,18 @@ function renderCheck() {
   $('#view-check').innerHTML = `
     <div class="grid-2">
       <div class="card">
-        <div class="eyebrow">01 · ${t('tabCheck')}</div>
-        <h2 style="margin-top:6px">${t('checkTitle')}</h2><div class="muted">${t('checkSub')}</div>
+        <h2>${t('checkTitle')}</h2><div class="muted">${t('checkSub')}</div>
         <label class="field">${t('legal')}${seg('legal', [['individual', t('individual')], ['company', t('company')]], p.legal)}</label>
         <label class="field">${t('activity')}${seg('activity', RULES.activities.map((a) => [a.id, L(a)]), p.activity)}</label>
         <label class="field">${t('registered')}${seg('registered', [['yes', t('yes')], ['no', t('no')]], p.registered)}</label>
         <label class="field">${t('turnover')}<input id="turnover" type="number" inputmode="numeric" min="0" step="1000" value="${esc(p.turnover ?? '')}" placeholder="1,200,000"></label>
-        <div class="row"><button class="btn ghost small" id="estBtn" type="button">🛒 ${t('estimate')}</button><button class="btn ghost small" data-go="creators" type="button">🎬 ${t('crEst')}</button></div>
+        <div class="row"><button class="btn ghost small" id="estBtn" type="button">${ic('cart', 'sm')} ${t('estimate')}</button><button class="btn ghost small" data-go="creators" type="button">${ic('video', 'sm')} ${t('crEst')}</button></div>
         <div id="estimator" hidden></div>
         <label class="field">${t('margin')}: <span id="marginVal" style="color:var(--cyan)">${p.margin}%</span><input id="margin" type="range" min="5" max="60" step="5" value="${p.margin}"></label>
         <label class="field">${t('gov')}<select id="gov"><option value="">${t('govNone')}</option>${RULES.governorates.map((g) => `<option value="${esc(g.en)}" ${p.gov === g.en ? 'selected' : ''}>${esc(L(g))}</option>`).join('')}</select></label>
-        <button class="btn" id="calcBtn" type="button" style="width:100%">${t('calc')} →</button>
+        <button class="btn" id="calcBtn" type="button" style="width:100%">${t('calc')}</button>
       </div>
-      <div class="sticky" id="result">${lastResult ? '' : `<div class="card"><div class="empty"><div class="ic">🧮</div>${t('resultEmpty')}</div></div>`}</div>
+      <div class="sticky" id="result">${lastResult ? '' : `<div class="card"><div class="empty"><div class="icon-box">${ic('calculator')}</div>${t('resultEmpty')}</div></div>`}</div>
     </div>`;
   if (lastResult) showResult();
 }
@@ -244,7 +243,7 @@ function renderEstimator() {
   const box = $('#estimator');
   box.hidden = false;
   box.innerHTML = `<div class="card" style="background:rgba(0,0,0,.2);margin-top:14px">
-    <h3 style="margin-top:0">🛒 ${t('estTitle')}</h3><div class="muted">${t('estSub')}</div>
+    <h3 style="margin-top:0">${t('estTitle')}</h3><div class="muted">${t('estSub')}</div>
     <div class="grid-2" style="gap:12px"><label class="field">${t('orders')}<input data-est="orders" type="number" min="0" value="${esc(e.orders ?? '')}" placeholder="120"></label>
     <label class="field">${t('aov')}<input data-est="aov" type="number" min="0" value="${esc(e.aov ?? '')}" placeholder="450"></label>
     <label class="field">${t('cod')}<input data-est="cod" type="number" min="0" value="${esc(e.cod ?? '')}" placeholder="40000"></label>
@@ -278,19 +277,19 @@ function compareBars(r) {
 function showResult() {
   const r = lastResult = evaluate(profile);
   const S = RULES.simplified;
-  let html = `<div class="card glow"><div class="eyebrow">02 · ${t('resultTitle')}</div>
-    <div class="alert ${r.eligible ? 'ok' : 'bad'}" style="font-weight:600;font-size:15px">${r.eligible ? t('eligible') : t('notEligible')}</div>
+  let html = `<div class="card glow"><h2>${t('resultTitle')}</h2>
+    <div class="alert ${r.eligible ? 'ok' : 'bad'}" style="font-weight:600;font-size:15px">${ic(r.eligible ? 'okc' : 'x')}<span>${r.eligible ? t('eligible') : t('notEligible')}</span></div>
     ${r.reasons.length ? `<div class="muted" style="margin-top:8px">${t('why')}: ${r.reasons.map(esc).join(' · ')}</div>` : ''}`;
   if (r.eligible) {
-    html += `${r.saving > 0 ? `<div class="save"><div class="l">${t('youSave')}</div><div class="big">${fmt(r.saving)} <span style="font-size:16px;font-weight:600">${t('perYear')}</span></div></div>` : ''}
+    html += `${r.saving > 0 ? `<div class="save"><div class="l">${t('youSave')}</div><div class="big">${fmt(r.saving)} <span style="font-size:16px;font-weight:500">${t('perYear')}</span></div></div>` : ''}
       <div class="kpis">
-        <div class="kpi"><div class="l">${t('simplifiedTax')}</div><div class="v" style="color:var(--cyan)">${fmt(r.simp.tax)}</div><div class="ref">${t('rate')} ${pct(r.simp.rate)}</div></div>
+        <div class="kpi"><div class="l">${t('simplifiedTax')}</div><div class="v" style="color:var(--green)">${fmt(r.simp.tax)}</div><div class="ref">${t('rate')} ${pct(r.simp.rate)}</div></div>
         <div class="kpi"><div class="l">${t('standardTax')}</div><div class="v">${fmt(r.standard)}</div><div class="ref">${esc(L(RULES.personal, 'note_'))}</div></div></div>
       ${compareBars(r)}
       <div class="ref" style="margin-top:8px">${esc(L(S, 'basis_'))} · ${esc(S.source.label)}</div>`;
   }
-  if (r.vat) html += `<div class="alert warn">⚠️ ${r.vat === 'over' ? t('vatAlertOver') : t('vatAlertNear')} (${fmt(RULES.vat.threshold)})<div class="ref">${esc(RULES.vat.source.label)}</div></div>`;
-  html += `<div class="row" style="margin-top:16px"><button class="btn" id="reportBtn" type="button">${t('report')}</button><button class="btn ghost" data-go="register" type="button">${t('startReg')}</button></div></div>`;
+  if (r.vat) html += `<div class="alert warn">${ic('alert')}<div>${r.vat === 'over' ? t('vatAlertOver') : t('vatAlertNear')} (${fmt(RULES.vat.threshold)})<div class="ref">${esc(RULES.vat.source.label)}</div></div></div>`;
+  html += `<div class="row" style="margin-top:16px"><button class="btn" id="reportBtn" type="button">${ic('file', 'sm')} ${t('report')}</button><button class="btn ghost" data-go="register" type="button">${t('startReg')} ${ic('arrow', 'sm flip')}</button></div></div>`;
   $('#result').innerHTML = html;
 }
 
@@ -318,7 +317,7 @@ function openReport() {
     <h3>${t('repRefs')}</h3>
     <ul class="ref">${refs.map((s) => `<li>${esc(s.label)}${s.url ? ` (${esc(s.url)})` : ''}</li>`).join('')}</ul>
     <p class="muted">${t('repNote')}</p>
-    <div class="row noprint"><button class="btn" onclick="print()" type="button">${t('print')}</button><button class="btn ghost" id="backBtn" type="button" style="color:#14213d;border-color:#cbd5e1">${t('back')}</button></div>
+    <div class="row noprint"><button class="btn" onclick="print()" type="button">${t('print')}</button><button class="btn ghost" id="backBtn" type="button">${t('back')}</button></div>
   </div>`;
   $('#report').scrollIntoView({ behavior: 'smooth' });
 }
@@ -330,25 +329,24 @@ function renderCreators() {
   const c = profile.cr || {};
   $('#view-creators').innerHTML = `
     <div class="hero">
-      <div class="eyebrow">🎬 ${t('crEyebrow')}</div>
-      <h1>${t('crTitle')}<br><span class="grad-text">${t('crTitle2')}</span></h1>
+      <h1>${t('crTitle')} ${t('crTitle2')}</h1>
       <p>${t('crBody')}</p>
-      <div class="platforms"><span>▶️ YouTube</span><span>🎵 TikTok</span><span>📸 Instagram</span><span>📘 Facebook</span><span>🎙️ Podcasts</span><span>✍️ Blogs</span></div>
+      <div class="platforms"><span>YouTube</span><span>TikTok</span><span>Instagram</span><span>Facebook</span><span>Podcasts</span><span>Blogs</span></div>
     </div>
     <div class="section-title"><h3>${t('crFacts')}</h3></div>
     <div class="grid-2" style="margin-bottom:6px">${C.facts.map((f, i) => `
-      <div class="card fact" style="margin:0">
-        <div class="num grad-text">0${i + 1}</div>
-        <div><div class="row"><b style="font-size:15.5px">${f.icon} ${esc(L(f, 'title_'))}</b>${f.status === 'announced' ? `<span class="tag violet">${t('stAnnouncedShort')}</span>` : ''}</div>
+      <div class="card fact">
+        <div class="icon-box">${ic(f.icon)}</div>
+        <div><div class="row"><b style="font-size:16px">${esc(L(f, 'title_'))}</b>${f.status === 'announced' ? `<span class="tag violet">${t('stAnnouncedShort')}</span>` : ''}</div>
         <p>${esc(L(f, 'body_'))}</p>
         <div class="ref">${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.ref)}</a>` : esc(f.ref)} · ${t('effective')} ${esc(dateStr(f.effective))}</div></div>
       </div>`).join('')}</div>
     <div class="grid-2" style="margin-top:20px">
       <div class="card">
-        <div class="eyebrow">🧮 ${t('crEst')}</div>
+        <h2>${t('crEst')}</h2>
         <div class="muted" style="margin-top:6px">${t('crEstSub')}</div>
         <div class="grid-2" style="gap:12px">
-          <label class="field">${t('crPlatforms')}<input data-cr="usd" type="number" min="0" value="${esc(c.usd ?? '')}" placeholder="800"><span class="ref">${t('crPlatformsHint')}</span></label>
+          <label class="field">${t('crPlatforms')}<input data-cr="usd" type="number" min="0" value="${esc(c.usd ?? '')}" placeholder="800" title="${esc(t('crPlatformsHint'))}"></label>
           <label class="field">${t('crFx')}<input data-cr="fx" type="number" min="0" step="0.1" value="${esc(c.fx ?? '')}" placeholder="—"></label>
           <label class="field">${t('crDeals')}<input data-cr="deals" type="number" min="0" value="${esc(c.deals ?? '')}" placeholder="3"></label>
           <label class="field">${t('crDealAvg')}<input data-cr="dealAvg" type="number" min="0" value="${esc(c.dealAvg ?? '')}" placeholder="15000"></label>
@@ -357,7 +355,7 @@ function renderCreators() {
       </div>
       <div class="sticky">
         <div class="card glow" id="crOut"></div>
-        <div class="card"><h4 class="eyebrow" style="margin:0 0 10px">💬 ${t('crAsk')}</h4>
+        <div class="card"><h2 style="font-size:16px;margin-bottom:12px">${t('crAsk')}</h2>
           <div class="chips">${(C['questions_' + lang] || []).map((q) => `<button data-ask="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>
       </div>
     </div>`;
@@ -370,15 +368,15 @@ function updateCreator() {
   const out = $('#crOut'); if (!out) return;
   const a = (c.usd || 0) * (c.fx || 0) * 12, b = (c.deals || 0) * (c.dealAvg || 0) * 12, o = (c.other || 0) * 12;
   const total = a + b + o;
-  if (!total) { out.innerHTML = `<div class="empty"><div class="ic">🎬</div>${t('crEstSub')}</div>`; return; }
+  if (!total) { out.innerHTML = `<div class="empty"><div class="icon-box">${ic('video')}</div>${t('crEstSub')}</div>`; return; }
   const simp = total <= RULES.simplified.maxTurnover ? simplifiedFor(total) : null;
   const vat = total >= RULES.vat.threshold ? 'over' : total >= RULES.vat.threshold * RULES.vat.warnAt ? 'near' : null;
   out.innerHTML = `<div class="eyebrow">${t('crAnnual')}</div>
-    <div class="big grad-text" style="margin:6px 0">${fmt(total)} <span style="font-size:16px">EGP</span></div>
+    <div class="big" style="margin:6px 0">${fmt(total)} <span style="font-size:16px;font-weight:500;color:var(--ink-2)">EGP</span></div>
     <div class="ref">${fill(t('crBreak'), { a: fmt(a), b: fmt(b), c: fmt(o) })}</div>
-    ${simp ? `<div class="kpi" style="margin-top:14px"><div class="l">${t('crTax')}</div><div class="v" style="color:var(--cyan)">${fmt(simp.tax)} <span style="font-size:13px;color:var(--ink-2)">${t('perYear')} · ${pct(simp.rate)}</span></div><div class="ref">${esc(RULES.simplified.source.label)}</div></div>`
-      : `<div class="alert bad">${esc(L(RULES.simplified, 'overLimit_'))}</div>`}
-    ${vat ? `<div class="alert warn">⚠️ ${vat === 'over' ? t('vatAlertOver') : t('vatAlertNear')} (${fmt(RULES.vat.threshold)})</div>` : ''}
+    ${simp ? `<div class="kpi" style="margin-top:14px"><div class="l">${t('crTax')}</div><div class="v" style="color:var(--green)">${fmt(simp.tax)} <span style="font-size:13px;font-weight:500;color:var(--ink-2)">${t('perYear')} · ${pct(simp.rate)}</span></div><div class="ref">${esc(RULES.simplified.source.label)}</div></div>`
+      : `<div class="alert bad">${ic('x')}<span>${esc(L(RULES.simplified, 'overLimit_'))}</span></div>`}
+    ${vat ? `<div class="alert warn">${ic('alert')}<span>${vat === 'over' ? t('vatAlertOver') : t('vatAlertNear')} (${fmt(RULES.vat.threshold)})</span></div>` : ''}
     <button class="btn" id="crUse" data-v="${Math.round(total)}" type="button" style="margin-top:14px;width:100%">${t('crUse')}</button>`;
 }
 
@@ -390,21 +388,21 @@ function renderRegister() {
   $('#view-register').innerHTML = `
     <div class="grid-2">
       <div class="card">
-        <div class="eyebrow">${t('regTitle')}</div>
-        <div class="muted" style="margin:6px 0 4px">${t('regSub')}</div>
+        <h2>${t('regTitle')}</h2>
+        <div class="muted">${t('regSub')}</div>
         <div class="progress"><div style="width:${(regDone.size / all) * 100}%"></div></div>
         <div class="ref" style="margin:6px 0 18px">${fill(t('progress'), { a: fmt(regDone.size), b: fmt(all) })}</div>
         <ol class="steps">${R.steps.map((s, i) => `
           <li class="${regDone.has(i) ? 'done' : ''}"><b>${esc(L(s, 'title_'))}</b><div class="muted">${esc(L(s, 'body_'))}</div>
-          ${s.ref ? `<div class="ref" style="margin-top:4px">⚖️ ${esc(s.ref)}</div>` : ''}
-          ${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener" class="ref">${esc(s.url.replace(/^https?:\/\//, ''))} ↗</a>` : ''}
+          ${s.ref ? `<div class="ref" style="margin-top:4px">${ic('scale', 'sm')} ${esc(s.ref)}</div>` : ''}
+          ${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener" class="ref">${esc(s.url.replace(/^https?:\/\//, ''))} ${ic('link', 'sm')}</a>` : ''}
           <div class="act">${regDone.has(i) ? '' : `<button class="btn small ghost" data-step="${i}" type="button">${t('markDone')}</button>`}</div></li>`).join('')}</ol>
-        ${regDone.size === all ? `<div class="alert ok">${t('regDone')}</div>` : ''}
+        ${regDone.size === all ? `<div class="alert ok">${ic('okc')}<span>${t('regDone')}</span></div>` : ''}
       </div>
       <div class="sticky">
-        <div class="card"><div class="eyebrow">📂 ${t('docs')}</div><ul style="padding-inline-start:20px;color:var(--ink-2)">${R.documents.map((d) => `<li style="margin:6px 0">${esc(L(d))}</li>`).join('')}</ul>
+        <div class="card"><h2 style="font-size:16px">${t('docs')}</h2><ul style="padding-inline-start:20px;color:var(--ink-2)">${R.documents.map((d) => `<li style="margin:6px 0">${esc(L(d))}</li>`).join('')}</ul>
           <div class="ref">${esc(R.source.label)}</div></div>
-        <div class="card"><div class="feat"><div class="i">☎️</div><div><b>${esc(L(RULES.hotline, 'label_'))}</b><a href="${esc(RULES.hotline.url)}" target="_blank" rel="noopener">${esc(RULES.hotline.url.replace(/^https?:\/\//, ''))}</a></div></div></div>
+        <div class="card"><div class="feat"><div class="i-wrap">${ic('phone')}</div><div><b>${esc(L(RULES.hotline, 'label_'))}</b><a href="${esc(RULES.hotline.url)}" target="_blank" rel="noopener">${esc(RULES.hotline.url.replace(/^https?:\/\//, ''))}</a></div></div></div>
       </div>
     </div>`;
 }
@@ -413,12 +411,12 @@ function renderRegister() {
 function renderMore() {
   if (!RULES) return;
   $('#view-more').innerHTML = `
-    <a href="/dashboard" class="dash-cta"><div class="ic">📊</div><div style="flex:1"><b style="font-size:17px">${t('dashLink')}</b><div class="muted">${t('dashSub')}</div></div><span style="font-size:22px">${lang === 'ar' ? '←' : '→'}</span></a>
-    <div class="card"><div class="eyebrow">${t('benefitsTitle')}</div><div class="muted" style="margin:4px 0 14px">${t('benefitsSub')}</div>
-      <div class="benefits">${RULES.benefits.map((b) => `<div>✦ ${esc(L(b))}<div class="ref" style="margin-top:4px">${esc(b.ref || '')}</div></div>`).join('')}</div></div>
+    <a href="/dashboard" class="dash-cta"><div class="icon-box">${ic('chart')}</div><div style="flex:1"><b style="font-size:17px">${t('dashLink')}</b><div class="muted">${t('dashSub')}</div></div><span style="transform:scaleX(${lang === 'ar' ? -1 : 1});display:inline-flex">${ic('arrow')}</span></a>
+    <div class="card"><h2>${t('benefitsTitle')}</h2><div class="muted" style="margin-bottom:6px">${t('benefitsSub')}</div>
+      <div class="benefits">${RULES.benefits.map((b) => `<div>${ic('check')}<div>${esc(L(b))}<div class="ref" style="margin-top:2px">${esc(b.ref || '')}</div></div></div>`).join('')}</div></div>
     <div class="section-title"><h3>${t('moreTitle')}</h3><span class="muted">${t('ideasSub')}</span></div>
     <div class="grid-3">${RULES.ideas.map((i) => `<div class="card idea">
-      <div class="top"><div class="ic">${i.icon}</div><span class="tag ${i.live ? '' : 'soon'}">${i.live ? '● ' + t('live') : t('soon')}</span></div>
+      <div class="top"><div class="icon-box">${ic(i.icon)}</div><span class="tag ${i.live ? '' : 'soon'}">${i.live ? t('live') : t('soon')}</span></div>
       <b style="font-size:15px">${esc(L(i, 'title_'))}</b>
       <div class="muted">${esc(L(i, 'body_'))}</div>
       ${i.mock === 'whatsapp' ? `<div class="phone">${(i['chat_' + lang] || []).map((m, k) => `<div class="b ${k % 2 ? '' : 'u'}">${esc(m)}</div>`).join('')}</div>` : ''}

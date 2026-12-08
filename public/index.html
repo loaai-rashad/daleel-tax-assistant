@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#05070f">
+<meta name="theme-color" content="#ffffff">
 <title>Daleel | دليل التسهيلات الضريبية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -18,16 +18,16 @@
       <div><h1 data-t="appName"></h1><small data-t="tagline"></small></div>
     </div>
     <nav class="tabs">
-      <button data-view="chat" class="active"><span class="ic">💬</span><span data-t="tabChat"></span></button>
-      <button data-view="check"><span class="ic">🧮</span><span data-t="tabCheck"></span></button>
-      <button data-view="creators"><span class="ic">🎬</span><span data-t="tabCreators"></span><span class="new" data-t="newTag"></span></button>
-      <button data-view="register"><span class="ic">📝</span><span data-t="tabRegister"></span></button>
-      <button data-view="more"><span class="ic">✨</span><span data-t="tabMore"></span></button>
-      <a href="/dashboard" class="desk"><span class="ic">📊</span><span data-t="tabDash"></span></a>
+      <button data-view="chat" class="active"><span data-icon="chat"></span><span data-t="tabChat"></span></button>
+      <button data-view="check"><span data-icon="calculator"></span><span data-t="tabCheck"></span></button>
+      <button data-view="creators"><span data-icon="video"></span><span data-t="tabCreators"></span><span class="new" data-t="newTag"></span></button>
+      <button data-view="register"><span data-icon="clipboard"></span><span data-t="tabRegister"></span></button>
+      <button data-view="more"><span data-icon="grid"></span><span data-t="tabMore"></span></button>
+      <a href="/dashboard" class="desk"><span data-icon="chart"></span><span data-t="tabDash"></span></a>
     </nav>
     <div class="sep"></div>
     <div class="side-foot">
-      <div class="trust" data-html="trust"></div>
+      <div class="trust"><span data-icon="shield"></span><div data-html="trust"></div></div>
     </div>
   </aside>
 
@@ -53,6 +53,7 @@
     </div>
   </div>
 </div>
+<script src="/icons.js"></script>
 <script src="/i18n.js"></script>
 <script src="/app.js"></script>
 </body>
