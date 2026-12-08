@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daleel | دليل التسهيلات الضريبية</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top noprint">
+    <div class="logo">د</div>
+    <div><h1 data-t="appName"></h1><small data-t="tagline"></small></div>
+    <div class="spacer"></div>
+    <button class="pill-btn" id="langBtn"></button>
+  </header>
+  <div class="banner noprint" data-t="banner"></div>
+  <main>
+    <section class="view active" id="view-chat"></section>
+    <section class="view" id="view-check"></section>
+    <section class="view" id="view-register"></section>
+    <section class="view" id="view-more"></section>
+  </main>
+  <div class="composer noprint" id="composer">
+    <button class="mic" id="micBtn" title="Voice">🎤</button>
+    <input id="q" autocomplete="off">
+    <button class="btn" id="sendBtn"></button>
+  </div>
+  <nav class="tabs noprint">
+    <button data-view="chat" class="active"><span class="ic">💬</span><span data-t="tabChat"></span></button>
+    <button data-view="check"><span class="ic">🧮</span><span data-t="tabCheck"></span></button>
+    <button data-view="register"><span class="ic">📝</span><span data-t="tabRegister"></span></button>
+    <button data-view="more"><span class="ic">✨</span><span data-t="tabMore"></span></button>
+  </nav>
+</div>
+<script src="/i18n.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

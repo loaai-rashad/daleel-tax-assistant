@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daleel | Tax Authority insights dashboard</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+  body { background: var(--bg); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .tile .v { font-size: 30px; font-weight: 800; }
+  .tile .l { color: var(--ink-2); font-size: 13px; }
+  .bar-row { display: grid; grid-template-columns: 150px 1fr 54px; gap: 8px; align-items: center; font-size: 13px; margin: 6px 0; }
+  .bar-row .track { height: 14px; position: relative; }
+  .bar-row .fill { height: 100%; background: var(--chart); border-radius: 0 4px 4px 0; min-width: 2px; }
+  .bar-row .n { text-align: end; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .bar-row .lbl { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .funnel .bar-row .lbl { white-space: normal; }
+  .funnel .drop { display: block; }
+  .bar-row:hover .fill { filter: brightness(.88); }
+  .funnel .drop { font-size: 11.5px; color: var(--bad); }
+  svg text { font-size: 11px; fill: var(--ink-2); }
+  .tip { position: fixed; pointer-events: none; background: var(--ink); color: #fff; font-size: 12px; padding: 4px 8px; border-radius: 6px; display: none; z-index: 9; }
+  .insight { border-inline-start: 4px solid var(--accent); }
+  details summary { cursor: pointer; color: var(--ink-2); font-size: 13px; }
+  table.data { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  table.data td, table.data th { border-bottom: 1px solid var(--line); padding: 4px; text-align: start; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">د</div>
+  <div><h1>Daleel insights: Tax Authority view</h1><small>Anonymous, aggregated. No question text or personal data is stored.</small></div>
+  <div class="spacer"></div>
+  <label style="font-size:13px"><input type="checkbox" id="sample" checked> include sample data</label>
+  <a class="pill-btn" href="/" style="text-decoration:none">← App</a>
+</header>
+<div class="banner">Concept demo. With "include sample data" on, the charts mix the app's real anonymous counts with illustrative sample data.</div>
+<div class="wrap">
+  <div class="tiles" id="tiles"></div>
+  <div class="grid">
+    <div class="card"><h2>Registration funnel</h2><div class="muted">Where people drop off between checking and registering</div><div id="funnel" class="funnel"></div></div>
+    <div class="card"><h2>Top confusion points</h2><div class="muted">Questions by topic</div><div id="topics"></div></div>
+    <div class="card"><h2>Questions per day</h2><div class="muted">Last 14 days</div><div id="daily"></div></div>
+    <div class="card"><h2>By activity type</h2><div class="muted">From users who shared it</div><div id="activity"></div></div>
+    <div class="card"><h2>By governorate</h2><div class="muted">From users who shared it</div><div id="gov"></div></div>
+    <div class="card insight"><h2>Policy feedback (auto-draft)</h2><div class="muted">Monthly anonymised pain points for the next facilitation package</div><div id="insights"></div></div>
+  </div>
+  <details style="margin-top:12px"><summary>Show data as tables</summary><div id="tables"></div></details>
+</div>
+<div class="tip" id="tip"></div>
+<script>
+const TOPIC = { simplified: 'Simplified regime: rates & eligibility', registration: 'How to register', past_years: 'Back taxes / past years', audit: 'Audits & inspections', vat: 'VAT threshold', online: 'Online sellers', creators: 'Content creators', benefits: 'Benefits of registering', penalties: 'Penalties', einvoice: 'E-invoice / e-receipt', packages: 'Facilitation packages', other: 'Other / unmatched' };
+const FUNNEL = { eligibility_checked: 'Checked eligibility', report_generated: 'Downloaded report', registration_started: 'Started registration', registration_completed: 'Finished registration' };
+const tip = document.getElementById('tip');
+const fmt = (n) => n.toLocaleString('en-US');
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function bars(el, rows, label = (k) => k) {
+  const max = Math.max(1, ...rows.map((r) => r[1]));
+  el.innerHTML = rows.length ? rows.map(([k, n], i) => `<div class="bar-row" data-tip="${esc(label(k))}: ${fmt(n)}"><div class="lbl">${esc(label(k))}</div><div class="track"><div class="fill" style="width:${(n / max) * 100}%"></div></div><div class="n">${fmt(n)}</div></div>`).join('') : '<div class="muted">No data yet</div>';
+}
+function line(el, pts) {
+  const W = 480, H = 150, P = 26, max = Math.max(1, ...pts.map((p) => p.n));
+  const x = (i) => P + (i * (W - P - 8)) / (pts.length - 1), y = (n) => H - P - (n / max) * (H - P - 10);
+  const d = pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.n).toFixed(1)}`).join('');
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Questions per day">
+    <line x1="${P}" x2="${W - 8}" y1="${H - P}" y2="${H - P}" stroke="#e3e8f0"/><text x="${P - 4}" y="${y(max) + 4}" text-anchor="end">${max}</text><text x="${P - 4}" y="${H - P + 4}" text-anchor="end">0</text>
+    <path d="${d}" fill="none" stroke="var(--chart)" stroke-width="2"/>
+    ${pts.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.n)}" r="4" fill="var(--chart)" stroke="#fff" stroke-width="2"/><rect x="${x(i) - 14}" y="0" width="28" height="${H}" fill="transparent" data-tip="${p.day}: ${p.n} questions"/>`).join('')}
+    ${pts.map((p, i) => (i % 3 === 0 || i === pts.length - 1) ? `<text x="${x(i)}" y="${H - 8}" text-anchor="${i === pts.length - 1 ? 'end' : 'middle'}">${p.day}</text>` : '').join('')}
+  </svg>`;
+}
+async function load() {
+  const d = await (await fetch('/api/dashboard?sample=' + (document.getElementById('sample').checked ? 1 : 0))).json();
+  const f = Object.fromEntries(d.funnel);
+  const conv = f.eligibility_checked ? Math.round((f.registration_completed / f.eligibility_checked) * 100) : 0;
+  document.getElementById('tiles').innerHTML = [
+    ['Questions answered', fmt(d.totals.questions)],
+    ['Eligibility checks', fmt(f.eligibility_checked || 0)],
+    ['Check → registration', conv + '%'],
+    ['Routed to Tax Authority', fmt(d.totals.handoffs)],
+  ].map(([l, v]) => `<div class="card tile"><div class="l">${l}</div><div class="v">${v}</div></div>`).join('');
+  bars(document.getElementById('funnel'), d.funnel, (k) => FUNNEL[k] || k);
+  document.querySelectorAll('#funnel .bar-row').forEach((row, i) => {
+    if (!i) return; const prev = d.funnel[i - 1][1], cur = d.funnel[i][1];
+    if (prev) row.querySelector('.lbl').insertAdjacentHTML('beforeend', ` <span class="drop">−${Math.round((1 - cur / prev) * 100)}% drop</span>`);
+  });
+  bars(document.getElementById('topics'), d.topics, (k) => TOPIC[k] || k);
+  line(document.getElementById('daily'), d.daily);
+  bars(document.getElementById('activity'), d.byActivity);
+  bars(document.getElementById('gov'), d.byGov.slice(0, 8));
+  const top = d.topics.slice(0, 3).map(([k]) => TOPIC[k] || k);
+  const worst = d.funnel.slice(1).map(([k, n], i) => [k, d.funnel[i][1] ? 1 - n / d.funnel[i][1] : 0]).sort((a, b) => b[1] - a[1])[0];
+  document.getElementById('insights').innerHTML = `<ul>
+    <li>Most common confusion: <b>${esc(top[0] || '-')}</b>, then ${esc(top.slice(1).join(' and ') || '-')}. Consider a clearer official explainer on these.</li>
+    ${worst ? `<li>Biggest drop-off: before <b>${esc(FUNNEL[worst[0]])}</b> (${Math.round(worst[1] * 100)}% lost). A simpler step here would lift registrations most.</li>` : ''}
+    <li>${fmt(d.totals.lowConfidence)} questions had no clear answer in the current rules. These are gaps for the next facilitation package FAQ.</li>
+  </ul>`;
+  document.getElementById('tables').innerHTML = [['Funnel', d.funnel, FUNNEL], ['Topics', d.topics, TOPIC], ['Activity', d.byActivity, {}], ['Governorate', d.byGov, {}]]
+    .map(([n, rows, lab]) => `<h3>${n}</h3><table class="data"><tr><th>Item</th><th>Count</th></tr>${rows.map(([k, v]) => `<tr><td>${esc(lab[k] || k)}</td><td>${v}</td></tr>`).join('')}</table>`).join('');
+}
+document.addEventListener('mousemove', (e) => {
+  const el = e.target.closest('[data-tip]');
+  if (!el) { tip.style.display = 'none'; return; }
+  tip.textContent = el.dataset.tip; tip.style.display = 'block'; tip.style.left = e.clientX + 12 + 'px'; tip.style.top = e.clientY + 12 + 'px';
+});
+document.getElementById('sample').addEventListener('change', load);
+load(); setInterval(load, 15000);
+</script>
+</body>
+</html>

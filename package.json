@@ -1,0 +1,9 @@
+{
+  "name": "daleel-tax-assistant-demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Concept demo: AI assistant for Egypt's tax facilitation packages (Arabic/English, cited answers)",
+  "scripts": { "start": "node server.mjs" },
+  "engines": { "node": ">=18" }
+}

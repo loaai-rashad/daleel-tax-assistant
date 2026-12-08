@@ -1,0 +1,149 @@
+{
+  "version": "2026-12-08",
+  "verifiedOn": "2026-12-08",
+  "hotline": {
+    "label_ar": "الخط الساخن لمصلحة الضرائب المصرية 16395",
+    "label_en": "Egyptian Tax Authority hotline 16395",
+    "phone": "16395",
+    "url": "https://www.eta.gov.eg"
+  },
+  "activities": [
+    { "id": "online", "en": "Online seller", "ar": "بائع أونلاين", "simplified": true },
+    { "id": "trade", "en": "Trade / retail", "ar": "تجارة / محل", "simplified": true },
+    { "id": "services", "en": "Services", "ar": "خدمات", "simplified": true },
+    { "id": "manufacturing", "en": "Manufacturing / workshop", "ar": "تصنيع / ورشة", "simplified": true },
+    { "id": "creator", "en": "Content creator", "ar": "صانع محتوى", "simplified": true },
+    { "id": "freelancer", "en": "Freelancer / professional", "ar": "فريلانسر / مهنة حرة", "simplified": true },
+    { "id": "consultant12", "en": "Consultant: 90%+ of income from 1–2 clients", "ar": "استشاري: 90% أو أكثر من دخله من عميل أو اتنين", "simplified": false,
+      "note_en": "Law 6/2025 Art. 4 excludes professional consultancy where 90% or more of turnover comes from one or two clients",
+      "note_ar": "المادة 4 من القانون 6 لسنة 2025 تستثني الاستشارات المهنية اللي 90% أو أكتر من إيرادها من شخص أو اتنين" }
+  ],
+  "governorates": [
+    { "en": "Cairo", "ar": "القاهرة" }, { "en": "Giza", "ar": "الجيزة" }, { "en": "Alexandria", "ar": "الإسكندرية" },
+    { "en": "Qalyubia", "ar": "القليوبية" }, { "en": "Dakahlia", "ar": "الدقهلية" }, { "en": "Sharqia", "ar": "الشرقية" },
+    { "en": "Gharbia", "ar": "الغربية" }, { "en": "Monufia", "ar": "المنوفية" }, { "en": "Beheira", "ar": "البحيرة" },
+    { "en": "Ismailia", "ar": "الإسماعيلية" }, { "en": "Port Said", "ar": "بورسعيد" }, { "en": "Suez", "ar": "السويس" },
+    { "en": "Faiyum", "ar": "الفيوم" }, { "en": "Beni Suef", "ar": "بني سويف" }, { "en": "Minya", "ar": "المنيا" },
+    { "en": "Assiut", "ar": "أسيوط" }, { "en": "Sohag", "ar": "سوهاج" }, { "en": "Qena", "ar": "قنا" },
+    { "en": "Luxor", "ar": "الأقصر" }, { "en": "Aswan", "ar": "أسوان" }, { "en": "Red Sea", "ar": "البحر الأحمر" },
+    { "en": "Other", "ar": "أخرى" }
+  ],
+  "simplified": {
+    "maxTurnover": 20000000,
+    "brackets": [
+      { "upTo": 499999.99, "rate": 0.004 },
+      { "upTo": 1999999.99, "rate": 0.005 },
+      { "upTo": 2999999.99, "rate": 0.0075 },
+      { "upTo": 9999999.99, "rate": 0.01 },
+      { "upTo": 20000000, "rate": 0.015 }
+    ],
+    "basis_en": "Flat rate on total annual turnover by band, not on profit (Art. 10)",
+    "basis_ar": "نسبة ثابتة من إجمالي حجم الأعمال السنوي حسب الشريحة، مش من الربح (المادة 10)",
+    "overLimit_en": "Turnover above EGP 20M. A one-time overage of up to 20% is tolerated only for businesses already in the regime (Art. 10)",
+    "overLimit_ar": "حجم الأعمال أكبر من 20 مليون جنيه. يُسمح بتجاوز مرة واحدة حتى 20% للمنضمين بالفعل فقط (المادة 10)",
+    "source": { "label": "Law 6/2025, Arts. 1, 4, 10 (in force 1 Mar 2025)", "url": "https://www.eta.gov.eg/sites/default/files/2025-02/law_no.6.of_.2025.pdf" }
+  },
+  "vat": {
+    "threshold": 500000, "rate": 0.14, "warnAt": 0.8,
+    "source": { "label": "VAT Law 67/2016, registration threshold (ETA FAQ)", "url": "https://eta.gov.eg/ar/node/1379" }
+  },
+  "cit": {
+    "rate": 0.225,
+    "source": { "label": "Income Tax Law 91/2005: corporate rate 22.5%", "url": "https://taxsummaries.pwc.com/egypt/corporate/taxes-on-corporate-income" }
+  },
+  "personal": {
+    "brackets": [
+      { "upTo": 40000, "rate": 0 },
+      { "upTo": 55000, "rate": 0.10 },
+      { "upTo": 70000, "rate": 0.15 },
+      { "upTo": 200000, "rate": 0.20 },
+      { "upTo": 400000, "rate": 0.225 },
+      { "upTo": 1200000, "rate": 0.25 },
+      { "upTo": null, "rate": 0.275 }
+    ],
+    "note_en": "Indicative: plain brackets, ignoring the high-income phase-out of lower bands",
+    "note_ar": "استرشادي: الشرائح العادية بدون إلغاء الشرائح الأقل للدخول المرتفعة",
+    "source": { "label": "Income Tax Law 91/2005 as amended by Law 7/2024", "url": "https://taxsummaries.pwc.com/egypt/individual/taxes-on-personal-income" }
+  },
+  "registration": {
+    "source": { "label": "Law 6/2025; Minister of Finance Decree 420/2025; Law 150/2026", "url": "https://portal.eta.gov.eg/ar/news/qrar-wzyr-almalyt-rqm-420-lsnt-2025" },
+    "documents": [
+      { "en": "National ID of the owner (shown at the tax office; Daleel never asks for it)", "ar": "بطاقة الرقم القومي لصاحب النشاط (بتتقدم في المأمورية، ودليل مش بيطلبها)" },
+      { "en": "Proof of the business address (e.g. lease or ownership contract)", "ar": "إثبات عنوان النشاط (عقد إيجار أو تمليك مثلاً)" },
+      { "en": "Commercial register or licence, if you have one (a temporary tax card is possible while you finish it)", "ar": "السجل التجاري أو الترخيص لو موجود (ممكن بطاقة ضريبية مؤقتة لحد ما تخلصه)" },
+      { "en": "The exact list varies: confirm with your tax office (مأمورية) or hotline 16395", "ar": "القائمة الدقيقة بتختلف: اتأكد من المأمورية أو الخط الساخن 16395" }
+    ],
+    "steps": [
+      { "title_en": "Get a tax registration number (tax card)", "title_ar": "طلّع رقم تسجيل ضريبي (بطاقة ضريبية)",
+        "body_en": "Register at your competent tax office. If you are still finishing your licences, you can ask for a temporary tax card valid for 8 months.",
+        "body_ar": "سجّل في مأمورية الضرائب التابع لها. لو لسه بتخلّص التراخيص، ممكن تطلب بطاقة ضريبية مؤقتة صالحة 8 شهور.",
+        "ref": "Law 150/2026 (Art. 27 bis, Unified Tax Procedures Law), in force 29 Jul 2026" },
+      { "title_en": "Join the e-invoice or e-receipt system", "title_ar": "اشترك في منظومة الفاتورة أو الإيصال الإلكتروني",
+        "body_en": "Joining ETA's electronic systems and issuing e-invoices or e-receipts is a condition for the simplified regime's benefits. A temporary tax card cannot issue them.",
+        "body_ar": "الانضمام لمنظومات المصلحة الإلكترونية وإصدار فاتورة أو إيصال إلكتروني شرط عشان تستفيد من النظام المبسط. البطاقة المؤقتة مينفعش تصدر بيها فواتير.",
+        "ref": "Law 6/2025, Art. 3", "url": "https://www.eta.gov.eg" },
+      { "title_en": "Apply online on Form 1/10", "title_ar": "قدّم أونلاين على نموذج 1/10",
+        "body_en": "Apply electronically through the ETA website. Benefits start the day after you apply. You cannot leave the regime for 5 years (Form 1/11).",
+        "body_ar": "قدّم إلكترونياً من موقع المصلحة. المزايا بتبدأ من اليوم التالي للتقديم. ومينفعش تخرج من النظام قبل 5 سنين (نموذج 1/11).",
+        "ref": "Decree 420/2025, Art. 1; Law 6/2025, Art. 5", "url": "https://ssp.eta.gov.eg" },
+      { "title_en": "Keep the simplified books", "title_ar": "امسك الدفاتر المبسطة",
+        "body_en": "Sales journal, purchases journal, tax summary book, fixed-asset register and raw-materials register. Paper or electronic is fine.",
+        "body_ar": "دفتر مبيعات، دفتر مشتريات، دفتر ملخص الضريبة، سجل أصول ثابتة، وسجل مخزون خامات. ورقي أو إلكتروني.",
+        "ref": "Decree 420/2025, Art. 3; Law 6/2025, Art. 13" },
+      { "title_en": "File your returns on time", "title_ar": "قدّم إقراراتك في ميعادها",
+        "body_en": "Annual income-tax return on Form 20 (individuals by 31 March; companies within 4 months of year end). Quarterly VAT return if VAT-registered. Annual payroll settlement only.",
+        "body_ar": "إقرار ضريبة دخل سنوي على نموذج 20 (الأفراد قبل 31 مارس، والشركات خلال 4 شهور من نهاية السنة). إقرار قيمة مضافة كل 3 شهور لو مسجل. وتسوية مرتبات سنوية بس.",
+        "ref": "Law 6/2025, Art. 12; Decree 420/2025, Art. 2" },
+      { "title_en": "Enjoy the benefits", "title_ar": "استفيد بالمزايا",
+        "body_en": "No withholding or advance payments, exemption from stamp tax and some fees, no dividend tax, and your first audit only after 5 years.",
+        "body_ar": "مفيش خصم ولا دفعات مقدمة، إعفاء من الدمغة وبعض الرسوم، مفيش ضريبة على التوزيعات، وأول فحص بعد 5 سنين بس.",
+        "ref": "Law 6/2025, Arts. 7, 9, 11, 12" }
+    ]
+  },
+  "benefits": [
+    { "en": "Pay a small % of turnover instead of complex profit calculations (0.4%–1.5%)", "ar": "تدفع نسبة صغيرة من حجم الأعمال بدل حسابات الأرباح المعقدة (0.4%–1.5%)", "ref": "Law 6/2025 Art. 10" },
+    { "en": "First audit only after 5 years", "ar": "أول فحص ضريبي بعد 5 سنين بس", "ref": "Law 6/2025 Art. 12" },
+    { "en": "No withholding on payments to you, and no advance payments", "ar": "مفيش خصم من المنبع على فلوسك ولا دفعات مقدمة", "ref": "Law 6/2025 Art. 11" },
+    { "en": "VAT credit refunded after 3 months", "ar": "رد رصيد القيمة المضافة بعد 3 شهور", "ref": "Law 149/2026" },
+    { "en": "Financing for projects joining the regime, with MSMEDA (terms not yet published)", "ar": "تمويل للمشروعات المنضمة بالتعاون مع جهاز تنمية المشروعات (الشروط لم تُعلن بعد)", "ref": "ETA, Feb 2026" },
+    { "en": "Compliant taxpayers can reach the White List and Excellence Card (Platinum, Gold, Silver)", "ar": "الملتزمين ممكن يدخلوا القائمة البيضاء وياخدوا كارت التميز (بلاتيني، ذهبي، فضي)", "ref": "ETA, 28 Jul 2026" },
+    { "en": "Companies can legally deal with you: production and ad companies now require a tax number from creators", "ar": "الشركات تقدر تتعامل معاك رسمي: شركات الإنتاج والإعلان بقت تطلب رقم تسجيل ضريبي من صناع المحتوى", "ref": "ETA instruction, Sep 2026" }
+  ],
+  "ideas": [
+    { "icon": "💬", "live": true, "title_en": "Cited chat in Egyptian Arabic and English", "title_ar": "شات بالعامية المصرية والإنجليزي مع المصادر",
+      "body_en": "Answers only from official sources, cites each one with its effective date, warns when a measure has expired, and hands off to the Tax Authority when unsure.",
+      "body_ar": "بيجاوب من المصادر الرسمية بس، بيذكر المرجع وتاريخ سريانه، بينبه لو التسهيل انتهى، وبيحوّلك للمصلحة لما ميبقاش متأكد." },
+    { "icon": "🧮", "live": true, "title_en": "Eligibility checker and savings calculator", "title_ar": "فحص الأهلية وحاسبة التوفير",
+      "body_en": "Rules engine with the Law 6/2025 bands. Runs in the browser, so your numbers never leave your phone.",
+      "body_ar": "محرك قواعد بشرائح القانون 6 لسنة 2025. بيشتغل على جهازك، فأرقامك مش بتطلع منه." },
+    { "icon": "🛒", "live": true, "title_en": "Revenue estimator for online sellers", "title_ar": "حاسبة الإيرادات للبيع أونلاين",
+      "body_en": "Orders × average value, courier COD and InstaPay/wallet statements, with ad spend as a sanity check.",
+      "body_ar": "الطلبات × متوسط القيمة، وتحصيلات الشحن والمحافظ وإنستاباي، والإعلانات للمراجعة." },
+    { "icon": "📄", "live": true, "title_en": "Personal facilitation report", "title_ar": "تقرير التسهيلات الشخصي",
+      "body_en": "One page: your regime, estimated tax, next steps and legal references. Print or save as PDF.",
+      "body_ar": "صفحة واحدة: النظام المناسب، الضريبة التقديرية، خطواتك الجاية والمراجع. اطبعه أو احفظه PDF." },
+    { "icon": "🎤", "live": true, "title_en": "Voice questions", "title_ar": "أسئلة بالصوت",
+      "body_en": "Tap the mic and ask in Egyptian Arabic (in Chrome). Next: spoken answers and voice notes on WhatsApp.",
+      "body_ar": "دوس على المايك واسأل بالعامية (في كروم). الجاي: رد صوتي وفويس نوت على واتساب." },
+    { "icon": "📊", "live": true, "title_en": "Ministry / Tax Authority dashboard", "title_ar": "لوحة وزارة المالية ومصلحة الضرائب",
+      "body_en": "Top confusion points, registration funnel and drop-off, by activity and governorate. Anonymous by design.",
+      "body_ar": "أكتر نقط اللخبطة، مسار التسجيل وفين الناس بتقف، حسب النشاط والمحافظة. من غير أي بيانات شخصية." },
+    { "icon": "🟢", "live": false, "mock": "whatsapp", "title_en": "WhatsApp assistant and auto-bookkeeping", "title_ar": "مساعد واتساب ودفاتر تلقائية",
+      "body_en": "Same assistant on WhatsApp. Forward an order message or a shipping receipt and it logs the sale in your simplified books.",
+      "body_ar": "نفس المساعد على واتساب. ابعت رسالة الأوردر أو صورة إيصال الشحن ويتسجل البيع في دفاترك المبسطة.",
+      "chat_ar": ["أوردر: 2 تيشيرت × 350 ج، الدفع عند الاستلام", "✅ اتسجل بيع 700 ج في دفتر المبيعات. إجمالي الشهر: 38,400 ج", "أنا قربت من حد القيمة المضافة؟", "لسه بدري: إجمالي آخر 12 شهر 412,000 ج من حد 500,000 ج. هبعتلك تنبيه لما توصل 80%."],
+      "chat_en": ["Order: 2 t-shirts × EGP 350, cash on delivery", "✅ Logged a EGP 700 sale in your sales journal. Month to date: EGP 38,400", "Am I close to the VAT threshold?", "Not yet: last 12 months total EGP 412,000 of the EGP 500,000 threshold. I'll alert you at 80%."] },
+    { "icon": "📷", "live": false, "title_en": "Document reading (OCR)", "title_ar": "قراءة المستندات بالكاميرا",
+      "body_en": "Photograph a tax notice, invoice or commercial register extract. The assistant explains it in plain language and fills your profile.",
+      "body_ar": "صوّر إخطار ضريبي أو فاتورة أو مستخرج سجل تجاري، والمساعد يشرحهولك ببساطة ويملا بياناتك." },
+    { "icon": "⏰", "live": false, "title_en": "Deadline reminders", "title_ar": "تذكير بالمواعيد",
+      "body_en": "Annual return by 31 March, quarterly VAT, and alerts when a facilitation is about to close (e.g. dispute settlement ends 31 Dec 2026).",
+      "body_ar": "الإقرار السنوي قبل 31 مارس، القيمة المضافة كل 3 شهور، وتنبيه قبل ما تسهيل يقفل (زي إنهاء المنازعات اللي بيخلص 31 ديسمبر 2026)." },
+    { "icon": "🧑‍💼", "live": false, "title_en": "Staff and accountant mode", "title_ar": "وضع موظفي المصلحة والمحاسبين",
+      "body_en": "Internal path for Tax Authority and Investor Services staff during interviews, plus batch eligibility checks for accountants with many small clients.",
+      "body_ar": "مسار داخلي لموظفي المصلحة وخدمة المستثمرين أثناء المقابلات، وفحص أهلية جماعي للمحاسبين اللي عندهم عملاء كتير." },
+    { "icon": "🎬", "live": false, "title_en": "Creator mode", "title_ar": "وضع صناع المحتوى",
+      "body_en": "Rules for YouTube, TikTok and Instagram income, and the upcoming third package for creative activities.",
+      "body_ar": "قواعد دخل يوتيوب وتيك توك وإنستجرام، والحزمة الثالثة الجاية للأنشطة الإبداعية." }
+  ]
+}
