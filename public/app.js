@@ -6,6 +6,16 @@ const history = [];
 const profile = JSON.parse(localStorage.getItem('profile') || '{}');
 let lastResult = null;
 let lastSources = [];
+let KB = new Map();
+let journeyOpen = null;
+const journeyDone = new Set(JSON.parse(localStorage.getItem('journeyDone') || '[]'));
+const SCENARIO_INSIGHT = {
+  'online-sme': { timelineIds: [], diffId: '' },
+  creator: { timelineIds: [], diffId: '' },
+  'consultant-90': { timelineIds: [], diffId: '' },
+  company: { timelineIds: [], diffId: '' },
+  'past-years-dispute': { timelineIds: ['amnesty-law5', 'settlement-10m', 'disputes-2026', 'penalty-cap'], diffId: 'amnesty-vs-alternatives' },
+};
 const regDone = new Set(JSON.parse(localStorage.getItem('regDone') || '[]'));
 const VIEWS = ['chat', 'check', 'creators', 'register', 'more'];
 
@@ -31,6 +41,7 @@ function applyLang() {
   $$('[data-action=lang]').forEach((el) => (el.innerHTML = ic('globe', 'sm') + ' ' + t('langBtn')));
   $$('[data-icon]').forEach((el) => (el.innerHTML = ic(el.dataset.icon)));
   renderAll();
+  $$('[data-insight]').forEach(paintInsight);
   show(current, false);
 }
 function show(view, scroll = true) {
@@ -122,7 +133,7 @@ async function ask(question) {
   b.scrollIntoView({ behavior: 'smooth', block: 'end' });
   $('#sendBtn').disabled = true;
 
-  let sources = [], model = '', forceHandoff = false;
+  let sources = [], model = '', forceHandoff = false, insight = null;
   const paint = (final) => {
     const handoff = forceHandoff || /\[\[HANDOFF\]\]/.test(turn.text);
     const [body, fu = ''] = turn.text.split(/<<FOLLOWUPS>>|<<FOLLOW/);
@@ -143,13 +154,15 @@ async function ask(question) {
         <details><summary>${t('handoffSummary')}</summary><div class="ref" style="margin-top:4px">${t('handoffNote')}</div><ul>${asked.map((q) => `<li>${esc(q)}</li>`).join('')}</ul>${actName() ? `<div class="ref">${t('activity')}: ${esc(actName())}</div>` : ''}</details></div>`;
       event('handoff_shown');
     }
+    if (final && insight) html += insightShell(insight);
     if (final && followups.length) html += `<div class="chips" style="margin-top:12px">${followups.map((q) => `<button data-ask="${esc(q)}">${ic('reply', 'sm flip')} ${esc(q)}</button>`).join('')}</div>`;
     if (final && model) html += `<div class="model-tag">${esc(model)}</div>`;
     b.innerHTML = html;
+    if (final && insight) { const slot = b.querySelector('[data-insight]'); if (slot) paintInsight(slot); }
   };
 
   try {
-    const r = await fetch('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ question, history: history.slice(0, -1).map(({ role, text }) => ({ role, text })), profile: { activity: actName(), gov: profile.gov } }) });
+    const r = await fetch('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ question, history: history.slice(0, -1).map(({ role, text }) => ({ role, text })), profile: { activity: actName(), activityId: profile.activity, legal: profile.legal, gov: profile.gov } }) });
     if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || r.statusText);
     const reader = r.body.getReader(); const dec = new TextDecoder(); let buf = '';
     for (;;) {
@@ -162,6 +175,19 @@ async function ask(question) {
         if (ev === 'sources') { sources = data.sources; forceHandoff = !!data.personal; }
         else if (ev === 'delta') { turn.text += data.text; paint(false); }
         else if (ev === 'model') model = data.model;
+        else if (ev === 'insight') {
+          insight = data;
+          if (insight.journeyId) {
+            const j = (RULES?.journeys || []).find((x) => x.id === insight.journeyId);
+            if (j) {
+              const preset = { ...(j.preset || {}) };
+              delete preset.turnover;
+              Object.assign(profile, preset, { scenario: j.id });
+              saveProfile();
+              renderCheck();
+            }
+          }
+        }
         else if (ev === 'error') throw new Error(data.message);
       }
     }
@@ -181,6 +207,48 @@ function statusTag(s) {
   if (s.status === 'announced') return `<span class="tag violet">${t('stAnnounced')}</span>`;
   return '';
 }
+
+// ---------------- insight cards: timeline + journey ----------------
+function defaultInsight() {
+  const sc = profile.scenario && SCENARIO_INSIGHT[profile.scenario];
+  if (sc) return { journeyId: profile.scenario, timelineIds: sc.timelineIds, diffId: sc.diffId };
+  if (profile.activity === 'consultant12') return { journeyId: 'consultant-90', timelineIds: [], diffId: '' };
+  if (profile.activity === 'creator') return { journeyId: 'creator', timelineIds: [], diffId: '' };
+  if (profile.legal === 'company') return { journeyId: 'company', timelineIds: [], diffId: '' };
+  return { journeyId: 'online-sme', timelineIds: [], diffId: '' };
+}
+function kbItem(id) {
+  const e = KB.get(id) || (RULES.timelineExtra || []).find((x) => x.id === id);
+  if (!e) return null;
+  return { id: e.id, title_en: e.title_en, title_ar: e.title_ar, status: e.status || 'in_force', effective: e.effective || '', expires: e.expires || '', expired: e.expired || '', source: e.source || null, topic: e.topic };
+}
+function insightShell(insight) {
+  return `<div class="insight-slot" data-insight data-journey-id="${esc(insight.journeyId || '')}" data-timeline-ids="${esc((insight.timelineIds || []).join(','))}" data-diff="${esc(insight.diffId || '')}"></div>`;
+}
+function paintInsight(el) {
+  if (!el || !RULES || !KB.size) return;
+  const jid = el.dataset.journeyId || '';
+  const timelineIds = String(el.dataset.timelineIds || '').split(',').filter(Boolean);
+  const diffId = el.dataset.diff || '';
+  const items = timelineIds.map(kbItem).filter(Boolean);
+  const diff = (RULES.diffs || []).find((d) => d.id === diffId) || null;
+  const altItems = (diff?.alt_kb || []).map(kbItem).filter(Boolean);
+  const journey = jid ? (RULES.journeys || []).find((j) => j.id === jid) || null : null;
+  if (!journey && !items.length) { el.innerHTML = ''; return; }
+  const p = Object.assign({ legal: 'individual', activity: RULES.activities?.[0]?.id, registered: 'no', margin: 20 }, profile);
+  const hasTurnover = p.turnover !== undefined && p.turnover !== null && p.turnover !== '';
+  const result = hasTurnover ? evaluate(p) : null;
+  const prevFlow = el.querySelector('.jr-flow');
+  const prevScroll = prevFlow ? prevFlow.scrollLeft : null;
+  const timelineHtml = items.length && window.DaleelTimeline ? DaleelTimeline.render({ items, diff, altItems, lang, now: Date.now() }) : '';
+  const journeyHtml = journey && window.DaleelJourney ? DaleelJourney.render({ journey, journeys: RULES.journeys || [], profile: p, result, kbById: KB, rules: RULES, done: journeyDone, openId: journeyOpen, lang }) : '';
+  el.innerHTML = `<div class="insight-head"><span class="eyebrow">${ic('layers', 'sm')} ${t('insightTitle')}</span><span class="ref">${ic('lock', 'sm')} ${t('insightNote')}</span></div>${timelineHtml}${journeyHtml}`;
+  if (prevScroll !== null) {
+    const flow = el.querySelector('.jr-flow');
+    if (flow) flow.scrollLeft = prevScroll;
+  }
+}
+function paintAllInsights() { $$('[data-insight]').forEach(paintInsight); }
 
 // ---------------- eligibility + savings ----------------
 function simplifiedFor(turnover) {
@@ -219,6 +287,7 @@ function renderCheck() {
   if (!RULES) return;
   const p = Object.assign({ legal: 'individual', activity: RULES.activities[0].id, registered: 'no', margin: 20 }, profile);
   Object.assign(profile, p);
+  const d = defaultInsight();
   $('#view-check').innerHTML = `
     <div class="grid-2">
       <div class="card">
@@ -234,8 +303,10 @@ function renderCheck() {
         <button class="btn" id="calcBtn" type="button" style="width:100%">${t('calc')}</button>
       </div>
       <div class="sticky" id="result">${lastResult ? '' : `<div class="card"><div class="empty"><div class="icon-box">${ic('calculator')}</div>${t('resultEmpty')}</div></div>`}</div>
-    </div>`;
+    </div>
+    <div id="checkInsight" class="insight-slot" data-insight data-journey-id="${esc(d.journeyId)}" data-timeline-ids="${esc(d.timelineIds.join(','))}" data-diff="${esc(d.diffId)}"></div>`;
   if (lastResult) showResult();
+  paintInsight($('#checkInsight'));
 }
 
 function renderEstimator() {
@@ -436,6 +507,34 @@ document.addEventListener('click', (e) => {
     if (row) { row.classList.add('hl'); setTimeout(() => row.classList.remove('hl'), 1500); }
     return;
   }
+  if (el.dataset.jrScenario) {
+    const j = (RULES?.journeys || []).find((x) => x.id === el.dataset.jrScenario);
+    if (!j) return;
+    Object.assign(profile, j.preset, { scenario: j.id });
+    saveProfile();
+    journeyOpen = null;
+    const slot = el.closest('[data-insight]');
+    if (slot && slot.id !== 'checkInsight') {
+      const sc = SCENARIO_INSIGHT[j.id] || { timelineIds: [], diffId: '' };
+      slot.dataset.journeyId = j.id;
+      slot.dataset.timelineIds = sc.timelineIds.join(',');
+      slot.dataset.diff = sc.diffId;
+      paintInsight(slot);
+    }
+    renderCheck();
+    if (current === 'check' && lastResult) showResult();
+    return;
+  }
+  if (el.dataset.jrNode) { journeyOpen = journeyOpen === el.dataset.jrNode ? null : el.dataset.jrNode; paintAllInsights(); return; }
+  if (el.dataset.jrDone) {
+    const slot = el.closest('[data-insight]');
+    const jid = slot?.dataset.journeyId || 'online-sme';
+    const key = `${jid}:${el.dataset.jrDone}`;
+    if (journeyDone.has(key)) journeyDone.delete(key); else journeyDone.add(key);
+    localStorage.setItem('journeyDone', JSON.stringify([...journeyDone]));
+    paintAllInsights();
+    return;
+  }
   const segEl = el.closest('[data-seg]');
   if (segEl) { profile[segEl.dataset.seg] = el.dataset.v; segEl.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === el)); saveProfile(); return; }
   if (el.id === 'sendBtn') { const v = $('#q').value; $('#q').value = ''; return ask(v); }
@@ -448,6 +547,7 @@ document.addEventListener('click', (e) => {
   if (el.id === 'calcBtn') {
     profile.turnover = Number($('#turnover').value) || 0; profile.gov = $('#gov').value; saveProfile();
     showResult(); event('eligibility_checked');
+    paintInsight($('#checkInsight'));
     if (innerWidth < 860) $('#result').scrollIntoView({ behavior: 'smooth' });
     return;
   }
@@ -478,8 +578,12 @@ function voice() {
   r.start();
 }
 
-fetch('/api/rules').then((r) => r.json()).then((rules) => {
+Promise.all([
+  fetch('/api/rules').then((r) => r.json()),
+  fetch('/api/kb').then((r) => r.json()).catch(() => ({ entries: [] })),
+]).then(([rules, kb]) => {
   RULES = rules;
+  KB = new Map((kb.entries || []).map((e) => [e.id, e]));
   const qs = new URLSearchParams(location.search);
   if (qs.get('lang')) lang = qs.get('lang') === 'en' ? 'en' : 'ar';
   // ?sample=1 pre-fills an example online seller (and an example creator), handy for live demos.
@@ -487,10 +591,15 @@ fetch('/api/rules').then((r) => r.json()).then((rules) => {
     Object.assign(profile, { legal: 'individual', activity: 'online', registered: 'no', turnover: 1200000, margin: 25, gov: 'Giza' });
     profile.cr = { usd: 800, fx: 50, deals: 3, dealAvg: 15000, other: 5000 };
   }
+  // ?scenario=<id> jumps straight into a journey scenario (e.g. past-years-dispute).
+  if (qs.get('scenario')) {
+    const j = (RULES.journeys || []).find((x) => x.id === qs.get('scenario'));
+    if (j) Object.assign(profile, j.preset, { scenario: j.id });
+  }
   const view = location.hash.slice(1);
   current = VIEWS.includes(view) ? view : 'chat';
   applyLang();
-  if (qs.get('sample') && current === 'check') showResult();
+  if ((qs.get('sample') || qs.get('scenario')) && current === 'check') showResult();
   if (qs.get('report') && current === 'check') openReport();
   if (qs.get('q')) ask(qs.get('q'));
 });

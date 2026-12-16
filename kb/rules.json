@@ -499,5 +499,540 @@
       "How much tax does a creator pay under the simplified regime?",
       "What is the third package for creative activities?"
     ]
-  }
+  },
+  "timelineExtra": [
+    {
+      "id": "third-package",
+      "topic": "packages",
+      "status": "announced",
+      "effective": "2026-12-01",
+      "title_en": "Third facilitation package for cultural, sporting and creative activities",
+      "title_ar": "الحزمة الثالثة للتسهيلات للأنشطة الثقافية والرياضية والإبداعية",
+      "source": {
+        "label": "Ministry of Finance press release, 1 Dec 2026",
+        "url": "https://mof.gov.eg/en/media/press-releases/at-shokran-2-conference-egypt-s-finance-minister-announces-third-tax-facilitation-package"
+      }
+    }
+  ],
+  "diffs": [
+    {
+      "id": "amnesty-vs-alternatives",
+      "topic": "past_years",
+      "previous": {
+        "title_en": "Law 5/2025 amnesty — ended 12 Aug 2025",
+        "title_ar": "عفو القانون 5/2025 — انتهى 12 أغسطس 2025",
+        "ref": "Law 5/2025, Arts. 2–3; Decree 167/2025",
+        "effective": "2025-02-13",
+        "until": "2025-08-12",
+        "status": "expired"
+      },
+      "current": {
+        "title_en": "Open now: EGP 10M turnover settlement, dispute settlement to 31 Dec 2026, 100% late-charge cap",
+        "title_ar": "المتاح حالياً: تسوية حجم أعمال حتى 10 مليون، إنهاء منازعات حتى 31 ديسمبر 2026، وسقف مقابل تأخير 100%",
+        "ref": "Law 151/2026, Art. 4; Law 152/2026; Law 7/2025",
+        "effective": "2026-07-29",
+        "status": "in_force"
+      },
+      "alt_kb": [
+        "settlement-10m",
+        "disputes-2026",
+        "penalty-cap"
+      ]
+    },
+    {
+      "id": "dispute-renewal",
+      "topic": "penalties",
+      "previous": {
+        "title_en": "Dispute settlement under Law 79/2016 — window had closed",
+        "title_ar": "إنهاء المنازعات بقانون 79/2016 — المهلة كانت مقفولة",
+        "ref": "Law 79/2016",
+        "status": "superseded"
+      },
+      "current": {
+        "title_en": "Renewed by Law 152/2026 — apply by 31 Dec 2026",
+        "title_ar": "اتجدد بالقانون 152/2026 — التقديم حتى 31 ديسمبر 2026",
+        "ref": "Law 152/2026 (renewing Law 79/2016)",
+        "effective": "2026-07-29",
+        "until": "2026-12-31",
+        "status": "expiring"
+      },
+      "alt_kb": [
+        "penalty-cap"
+      ]
+    }
+  ],
+  "journeys": [
+    {
+      "id": "online-sme",
+      "icon": "cart",
+      "title_en": "Online seller / small business",
+      "title_ar": "بائع أونلاين / مشروع صغير",
+      "hint_en": "Individual trading or online sales under EGP 20M",
+      "hint_ar": "فرد بيبيع أونلاين أو محل وإيراده أقل من 20 مليون",
+      "preset": {
+        "legal": "individual",
+        "activity": "online",
+        "registered": "no",
+        "turnover": 1200000,
+        "margin": 25
+      },
+      "nodes": [
+        {
+          "id": "profile",
+          "kind": "profile",
+          "icon": "users",
+          "title_en": "Your profile",
+          "title_ar": "بياناتك",
+          "body_en": "Switch the scenario buttons above to see how the path changes for a different activity, legal form or turnover.",
+          "body_ar": "بدّل الحالة من الأزرار اللي فوق تشوف المسار بيتغير إزاي حسب النشاط أو الشكل القانوني أو حجم الأعمال."
+        },
+        {
+          "id": "regime",
+          "kind": "regime",
+          "icon": "scale",
+          "title_en": "Simplified tax regime — Law 6/2025",
+          "title_ar": "النظام الضريبي المبسط — القانون 6/2025",
+          "body_en": "Turnover up to EGP 20M can join: a flat percentage of total annual turnover instead of tax on profit. Benefits start the day after you apply, and you cannot leave for 5 years.",
+          "body_ar": "المشروعات لحد 20 مليون جنيه تقدر تنضم: نسبة ثابتة من إجمالي الإيراد السنوي بدل الضريبة على الربح. المزايا بتبدأ من تاني يوم التقديم، ومينفعش تخرج قبل 5 سنين.",
+          "ref": "Law 6/2025, Arts. 1, 10; Decree 420/2025, Art. 1",
+          "kb": "law6-overview"
+        },
+        {
+          "id": "step-card",
+          "kind": "step",
+          "icon": "receipt",
+          "title_en": "Get a tax registration number (tax card)",
+          "title_ar": "طلّع رقم تسجيل ضريبي (بطاقة ضريبية)",
+          "body_en": "Register at your competent tax office. If licences are still in progress, you can request an 8-month temporary tax card. The temporary card cannot issue e-invoices or e-receipts.",
+          "body_ar": "سجّل في المأمورية التابعة لها. لو التراخيص لسه بتخلص، تقدر تطلب بطاقة ضريبية مؤقتة 8 شهور. البطاقة المؤقتة مينفعش تصدر بيها فواتير أو إيصالات إلكترونية.",
+          "ref": "Law 150/2026, Art. 27 bis",
+          "kb": "temp-card",
+          "docRefs": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "step-einvoice",
+          "kind": "step",
+          "icon": "file",
+          "title_en": "Join e-invoice / e-receipt",
+          "title_ar": "اشترك في منظومة الفاتورة أو الإيصال الإلكتروني",
+          "body_en": "Joining ETA's e-invoice or e-receipt system and issuing electronic invoices is a condition to benefit from the simplified regime. Register at eta.gov.eg.",
+          "body_ar": "الانضمام لمنظومة الفاتورة أو الإيصال الإلكتروني وإصدار فواتير إلكترونية شرط للاستفادة من النظام المبسط. سجّل من eta.gov.eg.",
+          "ref": "Law 6/2025, Art. 3",
+          "kb": "einvoice",
+          "url": "https://www.eta.gov.eg"
+        },
+        {
+          "id": "step-apply",
+          "kind": "step",
+          "icon": "clipboard",
+          "title_en": "Apply on Form 1/10 online",
+          "title_ar": "قدّم أونلاين على نموذج 1/10",
+          "body_en": "Apply electronically through ssp.eta.gov.eg. Benefits start the day after you apply; withdrawal is on Form 1/11 after at least 5 years.",
+          "body_ar": "قدّم إلكترونياً من ssp.eta.gov.eg. المزايا بتبدأ من اليوم التالي للتقديم، والخروج بنموذج 1/11 بعد 5 سنين على الأقل.",
+          "ref": "Decree 420/2025, Art. 1",
+          "kb": "decree420-join",
+          "url": "https://ssp.eta.gov.eg"
+        },
+        {
+          "id": "step-returns",
+          "kind": "step",
+          "icon": "chart",
+          "title_en": "Keep simplified books and file returns",
+          "title_ar": "امسك الدفاتر المبسطة وقدّم إقراراتك",
+          "body_en": "Sales journal, purchases journal, tax summary book, fixed-asset register and raw-materials register. File Form 20 annually (individuals by 31 March; companies within 4 months of year end) and a quarterly VAT return only if VAT-registered.",
+          "body_ar": "دفتر مبيعات، دفتر مشتريات، دفتر ملخص الضريبة، سجل أصول ثابتة، وسجل مخزون خامات. قدّم نموذج 20 سنوياً (الأفراد قبل 31 مارس، والشركات خلال 4 شهور من نهاية السنة)، وإقرار قيمة مضافة كل 3 شهور لو مسجل.",
+          "ref": "Decree 420/2025, Arts. 2–3; Law 6/2025, Art. 12",
+          "kb": "law6-returns",
+          "docs": [
+            {
+              "en": "Sales journal and purchases journal",
+              "ar": "دفتر المبيعات ودفتر المشتريات"
+            },
+            {
+              "en": "Tax summary book",
+              "ar": "دفتر ملخص الضريبة"
+            },
+            {
+              "en": "Fixed-asset register and raw-materials register",
+              "ar": "سجل الأصول الثابتة وسجل مخزون الخامات"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "creator",
+      "icon": "video",
+      "title_en": "Content creator / influencer",
+      "title_ar": "صانع محتوى / إنفلونسر",
+      "hint_en": "YouTube, TikTok, Instagram or blogs",
+      "hint_ar": "يوتيوب أو تيك توك أو إنستجرام أو مدونات",
+      "preset": {
+        "legal": "individual",
+        "activity": "creator",
+        "registered": "no",
+        "turnover": 960000,
+        "margin": 30
+      },
+      "nodes": [
+        {
+          "id": "profile",
+          "kind": "profile",
+          "icon": "users",
+          "title_en": "Your profile",
+          "title_ar": "بياناتك",
+          "body_en": "Switch the scenario buttons above to see how the path changes for a different activity, legal form or turnover.",
+          "body_ar": "بدّل الحالة من الأزرار اللي فوق تشوف المسار بيتغير إزاي حسب النشاط أو الشكل القانوني أو حجم الأعمال."
+        },
+        {
+          "id": "regime",
+          "kind": "regime",
+          "icon": "scale",
+          "title_en": "Register, then simplified regime up to EGP 20M",
+          "title_ar": "سجّل، وبعدين النظام المبسط لحد 20 مليون",
+          "body_en": "Content creators must register at their tax office like other online businesses. Turnover up to EGP 20M can join the simplified regime at 0.4%–1.5% of revenue.",
+          "body_ar": "صناع المحتوى لازم يسجلوا في المأمورية زي باقي الأنشطة الأونلاين. والإيراد لحد 20 مليون يقدر ينضم للنظام المبسط بنسبة 0.4%–1.5% من الإيراد.",
+          "ref": "ETA notice; Law 6/2025, Arts. 1, 10",
+          "kb": "creators"
+        },
+        {
+          "id": "brands",
+          "kind": "warning",
+          "icon": "badge",
+          "title_en": "Brands now require your tax number",
+          "title_ar": "الشركات بقت محتاجة رقمك الضريبي",
+          "body_en": "Since September 2026 the Tax Authority has instructed production and advertising companies to deal with creators, influencers and bloggers only through a tax registration number.",
+          "body_ar": "من سبتمبر 2026 المصلحة وجّهت شركات الإنتاج والإعلان إنها متتعاملش مع صناع المحتوى والمؤثرين والبلوجرز إلا برقم تسجيل ضريبي.",
+          "ref": "ETA instruction, Sep 2026",
+          "kb": "creators"
+        },
+        {
+          "id": "third-package",
+          "kind": "warning",
+          "icon": "megaphone",
+          "status": "announced",
+          "title_en": "Third package for creative activities is coming",
+          "title_ar": "حزمة جديدة للأنشطة الإبداعية جاية",
+          "body_en": "On 1 Dec 2026 the Finance Minister announced a third facilitation package for cultural, sporting and creative activities. Its measures are not published yet, so they are not in force.",
+          "body_ar": "في 1 ديسمبر 2026 وزير المالية أعلن حزمة تسهيلات ثالثة للأنشطة الثقافية والرياضية والإبداعية. إجراءاتها لسه متنشرتش، فمش سارية بعد.",
+          "ref": "Ministry of Finance press release, 1 Dec 2026",
+          "effective": "2026-12-01",
+          "url": "https://mof.gov.eg/en/media/press-releases/at-shokran-2-conference-egypt-s-finance-minister-announces-third-tax-facilitation-package"
+        },
+        {
+          "id": "step-card",
+          "kind": "step",
+          "icon": "receipt",
+          "title_en": "Get a tax registration number (tax card)",
+          "title_ar": "طلّع رقم تسجيل ضريبي (بطاقة ضريبية)",
+          "body_en": "Register at your competent tax office. If licences are still in progress, you can request an 8-month temporary tax card. The temporary card cannot issue e-invoices or e-receipts.",
+          "body_ar": "سجّل في المأمورية التابعة لها. لو التراخيص لسه بتخلص، تقدر تطلب بطاقة ضريبية مؤقتة 8 شهور. البطاقة المؤقتة مينفعش تصدر بيها فواتير أو إيصالات إلكترونية.",
+          "ref": "Law 150/2026, Art. 27 bis",
+          "kb": "temp-card",
+          "docRefs": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "step-einvoice",
+          "kind": "step",
+          "icon": "file",
+          "title_en": "Join e-invoice / e-receipt",
+          "title_ar": "اشترك في منظومة الفاتورة أو الإيصال الإلكتروني",
+          "body_en": "Joining ETA's e-invoice or e-receipt system and issuing electronic invoices is a condition to benefit from the simplified regime. Register at eta.gov.eg.",
+          "body_ar": "الانضمام لمنظومة الفاتورة أو الإيصال الإلكتروني وإصدار فواتير إلكترونية شرط للاستفادة من النظام المبسط. سجّل من eta.gov.eg.",
+          "ref": "Law 6/2025, Art. 3",
+          "kb": "einvoice",
+          "url": "https://www.eta.gov.eg"
+        },
+        {
+          "id": "step-apply",
+          "kind": "step",
+          "icon": "clipboard",
+          "title_en": "Apply on Form 1/10 online",
+          "title_ar": "قدّم أونلاين على نموذج 1/10",
+          "body_en": "Apply electronically through ssp.eta.gov.eg. Benefits start the day after you apply; withdrawal is on Form 1/11 after at least 5 years.",
+          "body_ar": "قدّم إلكترونياً من ssp.eta.gov.eg. المزايا بتبدأ من اليوم التالي للتقديم، والخروج بنموذج 1/11 بعد 5 سنين على الأقل.",
+          "ref": "Decree 420/2025, Art. 1",
+          "kb": "decree420-join",
+          "url": "https://ssp.eta.gov.eg"
+        },
+        {
+          "id": "step-returns",
+          "kind": "step",
+          "icon": "chart",
+          "title_en": "Keep simplified books and file returns",
+          "title_ar": "امسك الدفاتر المبسطة وقدّم إقراراتك",
+          "body_en": "Sales journal, purchases journal, tax summary book, fixed-asset register and raw-materials register. File Form 20 annually (individuals by 31 March; companies within 4 months of year end) and a quarterly VAT return only if VAT-registered.",
+          "body_ar": "دفتر مبيعات، دفتر مشتريات، دفتر ملخص الضريبة، سجل أصول ثابتة، وسجل مخزون خامات. قدّم نموذج 20 سنوياً (الأفراد قبل 31 مارس، والشركات خلال 4 شهور من نهاية السنة)، وإقرار قيمة مضافة كل 3 شهور لو مسجل.",
+          "ref": "Decree 420/2025, Arts. 2–3; Law 6/2025, Art. 12",
+          "kb": "law6-returns",
+          "docs": [
+            {
+              "en": "Sales journal and purchases journal",
+              "ar": "دفتر المبيعات ودفتر المشتريات"
+            },
+            {
+              "en": "Tax summary book",
+              "ar": "دفتر ملخص الضريبة"
+            },
+            {
+              "en": "Fixed-asset register and raw-materials register",
+              "ar": "سجل الأصول الثابتة وسجل مخزون الخامات"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "consultant-90",
+      "icon": "alert",
+      "title_en": "Consultant: 90%+ from one or two clients",
+      "title_ar": "استشاري: 90%+ من عميل أو اتنين",
+      "hint_en": "Excluded from the simplified regime — alternative path",
+      "hint_ar": "مستثنى من النظام المبسط — المسار البديل",
+      "preset": {
+        "legal": "individual",
+        "activity": "consultant12",
+        "registered": "no",
+        "turnover": 3000000,
+        "margin": 40
+      },
+      "nodes": [
+        {
+          "id": "profile",
+          "kind": "profile",
+          "icon": "users",
+          "title_en": "Your profile",
+          "title_ar": "بياناتك",
+          "body_en": "Switch the scenario buttons above to see how the path changes for a different activity, legal form or turnover.",
+          "body_ar": "بدّل الحالة من الأزرار اللي فوق تشوف المسار بيتغير إزاي حسب النشاط أو الشكل القانوني أو حجم الأعمال."
+        },
+        {
+          "id": "excluded",
+          "kind": "warning",
+          "icon": "alert",
+          "title_en": "Not eligible for the simplified regime",
+          "title_ar": "غير مؤهل للنظام المبسط",
+          "body_en": "Law 6/2025 Art. 4 excludes professional consultancy where 90% or more of annual turnover comes from one or two clients. The Tax Authority carries the burden of proving the exclusion.",
+          "body_ar": "المادة 4 من القانون 6 لسنة 2025 تستثني الاستشارات المهنية اللي 90% أو أكتر من إيرادها السنوي من شخص أو اتنين. عبء إثبات الاستثناء على مصلحة الضرائب.",
+          "ref": "Law 6/2025, Art. 4; ETA head statement, 8 Mar 2026",
+          "kb": "law6-exclusions"
+        },
+        {
+          "id": "standard",
+          "kind": "regime",
+          "icon": "file",
+          "title_en": "Standard regime applies",
+          "title_ar": "النظام العادي هو المطبق",
+          "body_en": "Companies pay 22.5% corporate income tax on net profit; individuals pay progressive rates from 0% to 27.5%, with full books, withholding and advance payments.",
+          "body_ar": "الشركات بتدفع 22.5% ضريبة أرباح على صافي الربح، والأفراد شرائح تصاعدية من 0% لحد 27.5%، مع دفاتر كاملة وخصم من المنبع ودفعات مقدمة.",
+          "ref": "Income Tax Law 91/2005 as amended by Law 7/2024",
+          "kb": "standard-regime"
+        },
+        {
+          "id": "step-card",
+          "kind": "step",
+          "icon": "receipt",
+          "title_en": "Get a tax registration number (tax card)",
+          "title_ar": "طلّع رقم تسجيل ضريبي (بطاقة ضريبية)",
+          "body_en": "Register at your competent tax office. If licences are still in progress, you can request an 8-month temporary tax card. The temporary card cannot issue e-invoices or e-receipts.",
+          "body_ar": "سجّل في المأمورية التابعة لها. لو التراخيص لسه بتخلص، تقدر تطلب بطاقة ضريبية مؤقتة 8 شهور. البطاقة المؤقتة مينفعش تصدر بيها فواتير أو إيصالات إلكترونية.",
+          "ref": "Law 150/2026, Art. 27 bis",
+          "kb": "temp-card",
+          "docRefs": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "standard-returns",
+          "kind": "step",
+          "icon": "chart",
+          "title_en": "File under the standard regime",
+          "title_ar": "قدّم إقراراتك في النظام العادي",
+          "body_en": "Keep full accounting books, file the annual income-tax return and a quarterly VAT return if VAT-registered. A VAT registration is required once turnover reaches EGP 500,000.",
+          "body_ar": "امسك دفاتر محاسبية كاملة، وقدّم الإقرار السنوي لضريبة الدخل وإقرار قيمة مضافة كل 3 شهور لو مسجل. التسجيل في القيمة المضافة لازم لما الإيراد يوصل 500,000 جنيه.",
+          "ref": "Income Tax Law 91/2005; VAT Law 67/2016",
+          "kb": "vat-threshold"
+        }
+      ]
+    },
+    {
+      "id": "company",
+      "icon": "badge",
+      "title_en": "Company (registered)",
+      "title_ar": "شركة (ملف ضريبي قائم)",
+      "hint_en": "Legal entity already registered, turnover under EGP 20M",
+      "hint_ar": "شركة عندها ملف ضريبي وإيراد أقل من 20 مليون",
+      "preset": {
+        "legal": "company",
+        "activity": "trade",
+        "registered": "yes",
+        "turnover": 8000000,
+        "margin": 20
+      },
+      "nodes": [
+        {
+          "id": "profile",
+          "kind": "profile",
+          "icon": "users",
+          "title_en": "Your profile",
+          "title_ar": "بياناتك",
+          "body_en": "Switch the scenario buttons above to see how the path changes for a different activity, legal form or turnover.",
+          "body_ar": "بدّل الحالة من الأزرار اللي فوق تشوف المسار بيتغير إزاي حسب النشاط أو الشكل القانوني أو حجم الأعمال."
+        },
+        {
+          "id": "regime",
+          "kind": "regime",
+          "icon": "scale",
+          "title_en": "Simplified tax regime — Law 6/2025",
+          "title_ar": "النظام الضريبي المبسط — القانون 6/2025",
+          "body_en": "Registered businesses with turnover up to EGP 20M can join and pay a flat 0.4%–1.5% of turnover, compared with 22.5% corporate income tax on net profit under the standard regime.",
+          "body_ar": "المشروعات المسجلة بإيراد لحد 20 مليون تقدر تنضم وتدفع 0.4%–1.5% من الإيراد، مقارنة بـ 22.5% ضريبة أرباح على صافي الربح في النظام العادي.",
+          "ref": "Law 6/2025, Arts. 1, 10; Income Tax Law 91/2005",
+          "kb": "law6-overview"
+        },
+        {
+          "id": "step-einvoice",
+          "kind": "step",
+          "icon": "file",
+          "title_en": "Join e-invoice / e-receipt",
+          "title_ar": "اشترك في منظومة الفاتورة أو الإيصال الإلكتروني",
+          "body_en": "Joining ETA's e-invoice or e-receipt system and issuing electronic invoices is a condition to benefit from the simplified regime. Register at eta.gov.eg.",
+          "body_ar": "الانضمام لمنظومة الفاتورة أو الإيصال الإلكتروني وإصدار فواتير إلكترونية شرط للاستفادة من النظام المبسط. سجّل من eta.gov.eg.",
+          "ref": "Law 6/2025, Art. 3",
+          "kb": "einvoice",
+          "url": "https://www.eta.gov.eg"
+        },
+        {
+          "id": "step-apply",
+          "kind": "step",
+          "icon": "clipboard",
+          "title_en": "Apply on Form 1/10 online",
+          "title_ar": "قدّم أونلاين على نموذج 1/10",
+          "body_en": "Apply electronically through ssp.eta.gov.eg. Benefits start the day after you apply; withdrawal is on Form 1/11 after at least 5 years.",
+          "body_ar": "قدّم إلكترونياً من ssp.eta.gov.eg. المزايا بتبدأ من اليوم التالي للتقديم، والخروج بنموذج 1/11 بعد 5 سنين على الأقل.",
+          "ref": "Decree 420/2025, Art. 1",
+          "kb": "decree420-join",
+          "url": "https://ssp.eta.gov.eg"
+        },
+        {
+          "id": "step-returns",
+          "kind": "step",
+          "icon": "chart",
+          "title_en": "Keep simplified books and file returns",
+          "title_ar": "امسك الدفاتر المبسطة وقدّم إقراراتك",
+          "body_en": "Sales journal, purchases journal, tax summary book, fixed-asset register and raw-materials register. File Form 20 annually (individuals by 31 March; companies within 4 months of year end) and a quarterly VAT return only if VAT-registered.",
+          "body_ar": "دفتر مبيعات، دفتر مشتريات، دفتر ملخص الضريبة، سجل أصول ثابتة، وسجل مخزون خامات. قدّم نموذج 20 سنوياً (الأفراد قبل 31 مارس، والشركات خلال 4 شهور من نهاية السنة)، وإقرار قيمة مضافة كل 3 شهور لو مسجل.",
+          "ref": "Decree 420/2025, Arts. 2–3; Law 6/2025, Art. 12",
+          "kb": "law6-returns",
+          "docs": [
+            {
+              "en": "Sales journal and purchases journal",
+              "ar": "دفتر المبيعات ودفتر المشتريات"
+            },
+            {
+              "en": "Tax summary book",
+              "ar": "دفتر ملخص الضريبة"
+            },
+            {
+              "en": "Fixed-asset register and raw-materials register",
+              "ar": "سجل الأصول الثابتة وسجل مخزون الخامات"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "past-years-dispute",
+      "icon": "bell",
+      "title_en": "Old dispute + past-period exposure",
+      "title_ar": "نزاع قديم وفترات سابقة",
+      "hint_en": "Expired amnesty, open settlement window until 31 Dec 2026",
+      "hint_ar": "العفو انتهى، وتسوية المنازعات مفتوحة لحد 31 ديسمبر 2026",
+      "preset": {
+        "legal": "company",
+        "activity": "services",
+        "registered": "yes",
+        "turnover": 10000000,
+        "margin": 25
+      },
+      "nodes": [
+        {
+          "id": "profile",
+          "kind": "profile",
+          "icon": "users",
+          "title_en": "Your profile",
+          "title_ar": "بياناتك",
+          "body_en": "Switch the scenario buttons above to see how the path changes for a different activity, legal form or turnover.",
+          "body_ar": "بدّل الحالة من الأزرار اللي فوق تشوف المسار بيتغير إزاي حسب النشاط أو الشكل القانوني أو حجم الأعمال."
+        },
+        {
+          "id": "deadline",
+          "kind": "deadline",
+          "icon": "calendar",
+          "title_en": "Dispute settlement window closes 31 Dec 2026",
+          "title_ar": "مهلة إنهاء المنازعات بتقفل 31 ديسمبر 2026",
+          "body_en": "Settlement committees decide pending and new applications filed by 31 December 2026. Anyone with a pending dispute should apply before the window closes.",
+          "body_ar": "لجان إنهاء المنازعات تفصل في الطلبات القائمة والجديدة المقدمة حتى 31 ديسمبر 2026. أي حد عنده نزاع قائم لازم يقدم قبل ما المهلة تقفل.",
+          "ref": "Law 152/2026 (renewing Law 79/2016)",
+          "kb": "disputes-2026"
+        },
+        {
+          "id": "settle-10m",
+          "kind": "step",
+          "icon": "receipt",
+          "title_en": "Settle pre-March 2025 taxes on turnover (up to EGP 10M)",
+          "title_ar": "سوّي ضرائب ما قبل مارس 2025 على حجم الأعمال (لحد 10 مليون)",
+          "body_en": "Non-final taxes for periods from Jan 2022 to before March 2025 can be settled on turnover: fixed EGP 1,000–5,000 a year below EGP 1M, then 0.5%–1% up to EGP 10M. It cannot be less than the tax in your own returns, and a normal assessment stays available.",
+          "body_ar": "الضرائب غير النهائية للفترات من يناير 2022 لما قبل مارس 2025 يمكن تسويتها على حجم الأعمال: مبلغ ثابت 1,000–5,000 جنيه سنوياً تحت مليون، ثم 0.5%–1% لحد 10 مليون. ولا تقل عن الضريبة الواردة في إقراراتك، ويحق لك اختيار المحاسبة العادية.",
+          "ref": "Law 151/2026, Art. 4",
+          "kb": "settlement-10m"
+        },
+        {
+          "id": "penalty-cap",
+          "kind": "step",
+          "icon": "shield",
+          "title_en": "Late-charge cap: 100% of the principal tax",
+          "title_ar": "سقف مقابل التأخير: 100% من أصل الضريبة",
+          "body_en": "Law 7/2025 caps late-payment charges or additional tax at 100% of the principal tax for all prior periods, and allows settlement of non-revenue tax offences before prosecution.",
+          "body_ar": "القانون 7 لسنة 2025 وضع حداً أقصى لمقابل التأخير أو الضريبة الإضافية عند 100% من أصل الضريبة لكل الفترات السابقة، وأتاح التصالح في المخالفات غير الإيرادية قبل رفع الدعوى.",
+          "ref": "Law 7/2025; ETA Instructions 25/2025",
+          "kb": "penalty-cap"
+        },
+        {
+          "id": "amnesty-expired",
+          "kind": "warning",
+          "icon": "x",
+          "status": "expired",
+          "title_en": "Expired: Law 5/2025 amnesty (closed 12 Aug 2025)",
+          "title_ar": "منتهي: عفو القانون 5/2025 (اتقفل 12 أغسطس 2025)",
+          "body_en": "The window promising no assessment of prior periods for registering within 3 months closed on 12 August 2025 and has not reopened. Use the alternatives shown in the timeline diff instead.",
+          "body_ar": "المهلة اللي كانت بتوعد بعدم المحاسبة عن الفترات السابقة للتسجيل خلال 3 شهور اتقفلت في 12 أغسطس 2025 ومتفتحتش تاني. استخدم البدائل اللي في مقارنة الخط الزمني بدل كده.",
+          "ref": "Law 5/2025, Arts. 2–3; Decree 167/2025",
+          "kb": "amnesty-law5"
+        },
+        {
+          "id": "regime-current",
+          "kind": "step",
+          "icon": "scale",
+          "title_en": "Join the simplified regime for current years (up to EGP 20M)",
+          "title_ar": "انضم للنظام المبسط للسنين الجاية (لحد 20 مليون)",
+          "body_en": "For current and future periods, if turnover stays within EGP 20M you can apply on Form 1/10 online. The simplified regime does not retroactively erase old-period liabilities.",
+          "body_ar": "للفترات الحالية والجاية، لو الإيراد فضل في حدود 20 مليون تقدر تقدم على نموذج 1/10 أونلاين. النظام المبسط مش بيمسح بأثر رجعي التزامات الفترات القديمة.",
+          "ref": "Law 6/2025, Arts. 1, 16; Decree 420/2025",
+          "kb": "law6-overview",
+          "url": "https://ssp.eta.gov.eg"
+        }
+      ]
+    }
+  ]
 }
